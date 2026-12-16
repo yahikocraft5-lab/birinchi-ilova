@@ -1,0 +1,9 @@
+- name: Apply custom app icon
+        run: |
+          if [ -f "www/icon.png" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              cp www/icon.png "$dir/ic_launcher.png"
+              cp www/icon.png "$dir/ic_launcher_round.png"
+              cp www/icon.png "$dir/ic_launcher_foreground.png"
+            done
+          fi
