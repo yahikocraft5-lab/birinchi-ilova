@@ -1,9 +1,26 @@
-- name: Apply custom app icon
+- name: Prepare & Apply custom app icon
         run: |
-          if [ -f "www/icon.png" ]; then
+          SRC_IMG=""
+          for f in www/icon.png www/photo_2025-08-04_02-15-49.jpg www/*.jpg www/*.png; do
+            if [ -f "$f" ]; then
+              SRC_IMG="$f"
+              break
+            fi
+          done
+
+          if [ -n "$SRC_IMG" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick || true
+            if command -v convert >/dev/null 2>&1; then
+              convert "$SRC_IMG" -gravity Center -crop 1:1 +repage -resize 512x512! www/icon.png
+            else
+              cp -f "$SRC_IMG" www/icon.png
+            fi
+
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
             for dir in android/app/src/main/res/mipmap-*; do
-              cp www/icon.png "$dir/ic_launcher.png"
-              cp www/icon.png "$dir/ic_launcher_round.png"
-              cp www/icon.png "$dir/ic_launcher_foreground.png"
+              mkdir -p "$dir"
+              cp -f www/icon.png "$dir/ic_launcher.png"
+              cp -f www/icon.png "$dir/ic_launcher_round.png"
+              cp -f www/icon.png "$dir/ic_launcher_foreground.png"
             done
           fi
