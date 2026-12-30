@@ -8,21 +8,21 @@
 :root{
   --bg:#04050a;
   --neon:#ffe600;
-  --neon-soft:rgba(255,230,0,.22);
   --cyan:#00f0ff;
   --pink:#ff2a85;
+  --green:#22c55e;
   --glass:rgba(255,255,255,.06);
-  --glass-2:rgba(12,15,26,.78);
-  --border:rgba(255,230,0,.26);
+  --glass-2:rgba(10,14,26,.84);
+  --border:rgba(255,230,0,.32);
   --txt:#f8fafc;
-  --muted:#9aa5b8;
+  --muted:#94a3b8;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
 body{
   background:
     radial-gradient(circle at 50% -10%, rgba(255,230,0,.28), transparent 46%),
-    radial-gradient(circle at 12% 35%, rgba(0,240,255,.14), transparent 42%),
+    radial-gradient(circle at 12% 35%, rgba(0,240,255,.15), transparent 42%),
     radial-gradient(circle at 88% 75%, rgba(255,42,133,.14), transparent 45%),
     #04050a;
   padding-top:env(safe-area-inset-top,0px);
@@ -32,112 +32,114 @@ body{
 #intro{
   position:fixed;inset:0;z-index:999;
   display:flex;align-items:center;justify-content:center;padding:22px;
-  background:radial-gradient(circle at center, rgba(255,230,0,.14), rgba(4,5,10,.98) 70%);
+  background:radial-gradient(circle at center, rgba(255,230,0,.15), rgba(4,5,10,.98) 72%);
   backdrop-filter:blur(28px);
-  transition:opacity .65s ease, transform .65s ease, visibility .65s ease;
+  transition:opacity .6s ease, transform .6s ease, visibility .6s ease;
 }
-#intro.hide{opacity:0;transform:scale(1.08);visibility:hidden;pointer-events:none}
+#intro.hide{opacity:0;transform:scale(1.06);visibility:hidden;pointer-events:none}
 .intro-box{
   position:relative;width:100%;max-width:360px;text-align:center;
-  padding:32px 24px;border-radius:34px;
+  padding:30px 22px;border-radius:32px;
   background:rgba(255,255,255,.05);
-  border:1.5px solid rgba(255,230,0,.75);
-  box-shadow:0 0 45px rgba(255,230,0,.35), 0 0 90px rgba(255,230,0,.14), inset 0 0 30px rgba(255,230,0,.12);
+  border:1.5px solid rgba(255,230,0,.8);
+  box-shadow:0 0 42px rgba(255,230,0,.35), inset 0 0 28px rgba(255,230,0,.12);
   overflow:hidden;
 }
 .intro-box::before{
-  content:"";position:absolute;inset:-2px;border-radius:36px;
+  content:"";position:absolute;inset:-2px;border-radius:34px;
   background:conic-gradient(from 0deg, transparent, var(--neon), var(--cyan), var(--pink), transparent);
-  animation:spin 3.2s linear infinite;z-index:-1;opacity:.65;
+  animation:spin 3.4s linear infinite;z-index:-1;opacity:.65;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 .intro-av{
-  width:104px;height:104px;border-radius:30px;object-fit:cover;object-position:center 20%;
-  border:2px solid var(--neon);box-shadow:0 0 32px rgba(255,230,0,.55);
+  width:102px;height:102px;border-radius:28px;object-fit:cover;object-position:center 20%;
+  border:2px solid var(--neon);box-shadow:0 0 28px rgba(255,230,0,.55);
   margin:0 auto 14px;display:block;animation:pulse 1.8s ease-in-out infinite;
 }
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .intro-title{
-  margin:0;font-size:32px;font-weight:950;letter-spacing:3px;color:var(--neon);
-  text-shadow:0 0 14px rgba(255,230,0,.85), 0 0 36px rgba(255,230,0,.45);
+  margin:0;font-size:30px;font-weight:950;letter-spacing:2.5px;color:var(--neon);
+  text-shadow:0 0 14px rgba(255,230,0,.8), 0 0 36px rgba(255,230,0,.4);
 }
-.intro-sub{margin-top:8px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#fef08a;opacity:.9}
-.intro-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:22px;overflow:hidden}
-.intro-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),#fff,var(--cyan));box-shadow:0 0 16px var(--neon);animation:loadbar 2.2s cubic-bezier(.22,1,.36,1) forwards}
+.intro-sub{margin-top:8px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#fef08a}
+.intro-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:20px;overflow:hidden}
+.intro-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),#fff,var(--cyan));animation:loadbar 2.1s ease forwards}
 @keyframes loadbar{to{width:100%}}
 
-/* Header */
 header{
   position:sticky;top:0;z-index:40;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:11px 14px;
-  background:rgba(4,5,10,.78);backdrop-filter:blur(22px);
-  border-bottom:1px solid rgba(255,230,0,.24);
+  background:rgba(4,5,10,.82);backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border);
 }
 .brand-wrap{display:flex;align-items:center;gap:10px}
-.brand-img{width:38px;height:38px;border-radius:13px;object-fit:cover;object-position:center 20%;border:1.5px solid var(--neon);box-shadow:0 0 14px rgba(255,230,0,.35)}
-.brand{font-size:16px;font-weight:950;letter-spacing:1px;color:var(--neon);text-shadow:0 0 12px rgba(255,230,0,.5)}
-.pill{padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;background:rgba(255,230,0,.14);border:1px solid rgba(255,230,0,.55);color:var(--neon);box-shadow:0 0 14px rgba(255,230,0,.2)}
+.brand-img{width:38px;height:38px;border-radius:13px;object-fit:cover;object-position:center 20%;border:1.5px solid var(--neon)}
+.brand{font-size:16px;font-weight:950;letter-spacing:.8px;color:var(--neon);text-shadow:0 0 12px rgba(255,230,0,.45)}
+.pill{padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;background:rgba(255,230,0,.14);border:1px solid rgba(255,230,0,.55);color:var(--neon)}
 
 main{max-width:540px;margin:0 auto;padding:12px 12px 98px}
 
 .card{
-  position:relative;
   background:var(--glass);backdrop-filter:blur(22px);
   border:1px solid var(--border);border-radius:26px;padding:16px;margin-bottom:14px;
-  box-shadow:0 16px 42px rgba(0,0,0,.55), inset 0 0 22px rgba(255,230,0,.04);
+  box-shadow:0 16px 42px rgba(0,0,0,.52), inset 0 0 22px rgba(255,230,0,.04);
 }
-.card h3{margin:0 0 10px;font-size:16px;color:var(--neon);text-shadow:0 0 10px rgba(255,230,0,.25)}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--neon)}
 
 .inp,select{
   width:100%;padding:12px 14px;border-radius:16px;margin:6px 0;
   border:1px solid rgba(255,255,255,.16);background:var(--glass-2);color:#fff;font-size:14px;outline:none;
 }
-.inp:focus,select:focus{border-color:var(--neon);box-shadow:0 0 14px rgba(255,230,0,.25)}
+.inp:focus,select:focus{border-color:var(--neon)}
 
 .btn{
   width:100%;padding:13px 14px;border:0;border-radius:16px;
-  font-weight:900;font-size:14px;cursor:pointer;margin:6px 0;transition:.14s transform, .2s box-shadow;
+  font-weight:900;font-size:14px;cursor:pointer;margin:6px 0;transition:.14s transform;
 }
 .btn:active{transform:scale(.97)}
-.btn-neon{background:linear-gradient(135deg,#ffe600,#ffb700);color:#06070c;box-shadow:0 0 22px rgba(255,230,0,.4)}
-.btn-cyan{background:linear-gradient(135deg,#00f0ff,#0284c7);color:#04111f;box-shadow:0 0 18px rgba(0,240,255,.3)}
-.btn-pink{background:linear-gradient(135deg,#ff2a85,#9333ea);color:#fff;box-shadow:0 0 18px rgba(255,42,133,.3)}
+.btn-neon{background:linear-gradient(135deg,#ffe600,#ffb700);color:#06070c;box-shadow:0 0 20px rgba(255,230,0,.35)}
+.btn-cyan{background:linear-gradient(135deg,#00f0ff,#0284c7);color:#04111f}
+.btn-pink{background:linear-gradient(135deg,#ff2a85,#9333ea);color:#fff}
 .btn-glass{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
 
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:rgba(10,13,24,.7);border:1px solid rgba(255,230,0,.22);border-radius:18px;padding:12px 8px;text-align:center}
-.stat b{display:block;font-size:19px;color:var(--neon);text-shadow:0 0 10px rgba(255,230,0,.35)}
+.stat{background:rgba(10,14,26,.72);border:1px solid rgba(255,230,0,.22);border-radius:18px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--neon)}
 .stat small{font-size:11px;color:var(--muted)}
 
-.chk{display:flex;gap:10px;align-items:flex-start;padding:11px;border-radius:15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin-bottom:8px;font-size:13px}
-.chk input{margin-top:2px;accent-color:var(--neon)}
+.row{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:14px;
+  background:rgba(10,14,26,.72);border:1px solid rgba(255,255,255,.09);
+  margin-bottom:7px;font-size:13px;
+}
+.row b{color:var(--neon);text-align:right;word-break:break-word}
 
-/* Touch Tester */
 #touchPad{
-  width:100%;height:150px;border-radius:18px;
+  width:100%;height:140px;border-radius:18px;
   border:1.5px dashed rgba(255,230,0,.6);
   background:rgba(0,0,0,.45);touch-action:none;display:block;margin-top:8px;
 }
 
-.game{background:rgba(10,13,24,.72);border:1px solid rgba(255,230,0,.2);border-radius:20px;padding:14px;margin-bottom:10px}
+.game{background:rgba(10,14,26,.72);border:1px solid rgba(255,230,0,.2);border-radius:20px;padding:14px;margin-bottom:10px}
 .game-t{font-weight:950;font-size:16px;color:var(--neon)}
 .game-d{font-size:13px;color:#d6dce8;line-height:1.45;margin:6px 0 10px}
 
 .rps-b{padding:16px 6px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,230,0,.3);color:#fff;font-size:28px;cursor:pointer}
 .rps-b small{display:block;font-size:12px;font-weight:800;color:var(--neon);margin-top:4px}
-.arena{background:rgba(10,13,24,.76);border:1.5px solid rgba(255,230,0,.55);box-shadow:0 0 24px rgba(255,230,0,.16);border-radius:20px;padding:14px;text-align:center;margin:10px 0}
+.arena{background:rgba(10,14,26,.76);border:1.5px solid rgba(255,230,0,.55);border-radius:20px;padding:14px;text-align:center;margin:10px 0}
 
-#toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:250;display:none;max-width:92%;padding:10px 16px;border-radius:15px;background:rgba(10,13,24,.96);border:1.5px solid var(--neon);color:var(--neon);font-size:13px;font-weight:800;text-align:center;box-shadow:0 0 22px rgba(255,230,0,.3)}
+#toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:250;display:none;max-width:92%;padding:10px 16px;border-radius:15px;background:rgba(10,14,26,.96);border:1.5px solid var(--neon);color:var(--neon);font-size:13px;font-weight:800;text-align:center}
 #modal{position:fixed;inset:0;z-index:350;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.74);backdrop-filter:blur(12px)}
-.modal-c{width:100%;max-width:350px;background:rgba(10,13,24,.97);border:1.5px solid #ff2a85;box-shadow:0 0 36px rgba(255,42,133,.35);border-radius:26px;padding:22px;text-align:center}
+.modal-c{width:100%;max-width:350px;background:rgba(10,14,26,.97);border:1.5px solid var(--pink);border-radius:26px;padding:22px;text-align:center}
 
 nav.bot{
   position:fixed;bottom:0;left:0;right:0;z-index:50;
   display:grid;grid-template-columns:repeat(4,1fr);
   background:rgba(4,5,10,.88);backdrop-filter:blur(22px);
-  border-top:1px solid rgba(255,230,0,.25);
+  border-top:1px solid var(--border);
   padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));
 }
 .nb{background:none;border:0;color:var(--muted);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
@@ -151,7 +153,7 @@ nav.bot{
   <div class="intro-box">
     <img class="intro-av" src="icon.png" onerror="this.src='photo_2025-08-04_02-15-49.jpg';this.onerror=()=>this.style.display='none';" alt="UZBEK LEGEND">
     <h1 class="intro-title">UZBEK LEGEND</h1>
-    <div class="intro-sub">Neon Yellow Edition • Tap to Enter</div>
+    <div class="intro-sub">Neon Yellow • Consent Device Check</div>
     <div class="intro-bar"><i></i></div>
   </div>
 </div>
@@ -167,7 +169,7 @@ nav.bot{
 <main id="app"></main>
 
 <nav class="bot">
-  <button class="nb on" data-t="diag" onclick="go('diag')"><span>🌡️</span>Telefon</button>
+  <button class="nb on" data-t="diag" onclick="go('diag')"><span>📱</span>Qurilma</button>
   <button class="nb" data-t="market" onclick="go('market')"><span>💰</span>Bozor</button>
   <button class="nb" data-t="games" onclick="go('games')"><span>🎮</span>O‘yinlar</button>
   <button class="nb" data-t="rps" onclick="go('rps')"><span>✊</span>QQT</button>
@@ -195,6 +197,7 @@ let rpsScore={me:0,op:0};
 let rpsChan=null;
 let opMove=null;
 let audioCtx=null;
+let lastReport='';
 
 function beep(freq=660,dur=0.09){
   try{
@@ -209,7 +212,7 @@ function hideIntro(){
   beep(880,0.12);
   document.getElementById('intro').classList.add('hide');
 }
-setTimeout(hideIntro,2300);
+setTimeout(hideIntro,2200);
 
 function toast(m){
   const el=document.getElementById('toast');
@@ -224,7 +227,7 @@ if('getBattery' in navigator){
       bat.charging=b.charging;
       tempMsg=b.charging?'Zaryadda — biroz qizishi mumkin (38–41°C)':'Normal (33–36°C)';
       document.getElementById('topBat').textContent='⚡ '+bat.level+'%';
-      if(tab==='diag') render();
+      if(tab==='diag') renderSpecBox();
     };
     upd();b.addEventListener('levelchange',upd);b.addEventListener('chargingchange',upd);
   }).catch(()=>{});
@@ -235,7 +238,60 @@ function go(t){
   tab=t;
   document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   render();
-  if(t==='diag') initTouchPad();
+  if(t==='diag'){ initTouchPad(); detectSpecs(); }
+}
+
+async function detectSpecs(){
+  const ua=navigator.userAgent;
+  let brand='Noma’lum', model='Aniqlanmadi', os='Noma’lum';
+  const aM=ua.match(/Android\s([\d.]+)/i);
+  const iM=ua.match(/OS\s([\d_]+)/i);
+  if(aM) os='Android '+aM[1];
+  else if(iM) os='iOS '+iM[1].replace(/_/g,'.');
+  else if(/Windows/i.test(ua)) os='Windows PC';
+
+  if(/iPhone/i.test(ua)){brand='Apple';model='iPhone';}
+  else if(/SM-[A-Z0-9]+/i.test(ua)){brand='Samsung';model=ua.match(/SM-[A-Z0-9]+/i)[0];}
+  else if(/Redmi|Xiaomi|POCO/i.test(ua)){
+    brand='Xiaomi / Redmi';
+    const m=ua.match(/(Redmi[^;)]+|POCO[^;)]+|M\d{4}[A-Z0-9]+)/i);
+    model=m?m[0].trim():'Xiaomi qurilma';
+  }
+
+  if(navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){
+    try{
+      const info=await navigator.userAgentData.getHighEntropyValues(['model']);
+      if(info.model) model=info.model;
+    }catch(e){}
+  }
+
+  const conn=navigator.connection||navigator.mozConnection;
+  const net=navigator.onLine?(conn?(conn.type||conn.effectiveType||'Onlayn').toUpperCase():'Onlayn'):'Oflayn';
+  const ram=navigator.deviceMemory?navigator.deviceMemory+' GB':'—';
+  const cores=navigator.hardwareConcurrency||'?';
+  const scr=screen.width+'×'+screen.height+' px';
+  const batTxt=bat.level!==null?(bat.level+'%'+(bat.charging?' ⚡':'')):'—';
+
+  lastReport=`📱 ${brand} (${model})\n⚙️ ${os}\n🖥️ ${scr}\n🚀 ${cores} yadro / ${ram}\n📶 ${net}\n🔋 ${batTxt}`;
+
+  const el=document.getElementById('specRows');
+  if(el){
+    el.innerHTML=`
+      <div class="row"><span>Brend / Usul</span><b>${brand}</b></div>
+      <div class="row"><span>Model kodi</span><b>${model}</b></div>
+      <div class="row"><span>Tizim</span><b>${os}</b></div>
+      <div class="row"><span>Ekran</span><b>${scr}</b></div>
+      <div class="row"><span>CPU / RAM</span><b>${cores} yadro / ${ram}</b></div>
+      <div class="row"><span>Internet</span><b>${net}</b></div>
+      <div class="row"><span>Batareya</span><b>${batTxt}</b></div>`;
+  }
+}
+
+function renderSpecBox(){ detectSpecs(); }
+
+function copySpecs(){
+  if(!lastReport) return;
+  navigator.clipboard?.writeText(lastReport).then(()=>toast('✅ Nusxalandi!')).catch(()=>toast('Nusxalab bo‘lmadi'));
 }
 
 function runHeat(){
@@ -243,9 +299,8 @@ function runHeat(){
   const s=performance.now();
   let n=0;for(let i=0;i<3200000;i++) n+=Math.sqrt(i);
   const ms=Math.round(performance.now()-s);
-  tempMsg=ms<85?'Sovuq / Zo‘r (~33–35°C)':ms<170?'O‘rtacha (~36–39°C)':'Yuklama yuqori — qizishi mumkin (~40–44°C)';
+  tempMsg=ms<85?'Sovuq / Zo‘r (~33–35°C)':ms<170?'O‘rtacha (~36–39°C)':'Yuklama yuqori (~40–44°C)';
   toast('🌡️ '+tempMsg);
-  render();initTouchPad();
 }
 
 function initTouchPad(){
@@ -253,46 +308,33 @@ function initTouchPad(){
   if(!c) return;
   const ctx=c.getContext('2d');
   c.width=c.clientWidth;c.height=c.clientHeight;
-  ctx.fillStyle='#9aa5b8';ctx.font='600 12px system-ui';ctx.textAlign='center';
-  ctx.fillText('Barmoq bilan chizing — sensor uzilmayaptimi tekshiring',c.width/2,c.height/2);
+  ctx.fillStyle='#94a3b8';ctx.font='600 12px system-ui';ctx.textAlign='center';
+  ctx.fillText('Barmoq bilan chizing — sensor testi',c.width/2,c.height/2);
   let draw=false;
-  const pos=e=>{
-    const r=c.getBoundingClientRect();
-    const p=e.touches?e.touches[0]:e;
-    return {x:p.clientX-r.left,y:p.clientY-r.top};
-  };
+  const pos=e=>{const r=c.getBoundingClientRect();const p=e.touches?e.touches[0]:e;return{x:p.clientX-r.left,y:p.clientY-r.top};};
   c.onpointerdown=e=>{draw=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);};
   c.onpointermove=e=>{
-    if(!draw) return;const p=pos(e);
-    ctx.strokeStyle='#ffe600';ctx.lineWidth=4;ctx.lineCap='round';
-    ctx.shadowColor='#ffe600';ctx.shadowBlur=10;
+    if(!draw)return;const p=pos(e);
+    ctx.strokeStyle='#ffe600';ctx.lineWidth=4;ctx.lineCap='round';ctx.shadowColor='#ffe600';ctx.shadowBlur=10;
     ctx.lineTo(p.x,p.y);ctx.stroke();ctx.beginPath();ctx.moveTo(p.x,p.y);
   };
-  window.addEventListener('pointerup',()=>draw=false,{once:false});
+  window.addEventListener('pointerup',()=>draw=false);
 }
 
 function viewDiag(){
   return `
   <div class="card">
-    <h3>🌡️ Issiqlik, Sensor & Sozlamalar</h3>
-    <div class="g3">
-      <div class="stat"><b>${bat.level!==null?bat.level+'%':'—'}</b><small>${bat.charging?'Zaryadda ⚡':'Batareya'}</small></div>
-      <div class="stat"><b style="color:var(--cyan)">${navigator.hardwareConcurrency||'?'}</b><small>CPU yadro</small></div>
-      <div class="stat"><b style="color:var(--pink)">${navigator.deviceMemory?navigator.deviceMemory+'GB':'—'}</b><small>RAM (taxm.)</small></div>
+    <h3>📱 Qurilma ma’lumotlari (Rozilik bilan)</h3>
+    <div id="specRows"><div class="row"><span>Holat</span><b>Aniqlanmoqda...</b></div></div>
+    <div class="g2">
+      <button class="btn btn-neon" onclick="detectSpecs()">🔄 Yangilash</button>
+      <button class="btn btn-glass" onclick="copySpecs()">📋 Nusxalash</button>
     </div>
-    <div style="margin-top:10px;padding:11px;border-radius:16px;background:rgba(255,230,0,.09);border:1px solid rgba(255,230,0,.35);font-size:13px">
-      <b>Harorat:</b> ${tempMsg}<br>
-      <small style="color:var(--muted)">Ekran: ${screen.width}×${screen.height}</small>
-    </div>
-    <canvas id="touchPad"></canvas>
-    <button class="btn btn-neon" onclick="runHeat()">🔥 Qizish & Tezkorlik Testi</button>
-    <button class="btn btn-glass" onclick="toast('Kodlar: *#0*# (Samsung) yoki *#*#4636#*#*')">⚙️ Servis kodlarini ko‘rish</button>
   </div>
   <div class="card">
-    <h3>🔍 Eski/yangi va ekran almashganmi?</h3>
-    <label class="chk"><input type="checkbox"><span>Korpus chetida yelim izi yoki yorug‘lik chiqishi yo‘q.</span></label>
-    <label class="chk"><input type="checkbox"><span>Chizish testida chiziq uzilmasdan silliq tushdi.</span></label>
-    <label class="chk"><input type="checkbox"><span>O‘yinda kamera atrofi haddan tashqari qizib ketmaydi.</span></label>
+    <h3>🌡️ Harorat & Touch-Sensor Testi</h3>
+    <canvas id="touchPad"></canvas>
+    <button class="btn btn-cyan" onclick="runHeat()">🔥 Qizish testini o‘tkazish</button>
   </div>`;
 }
 
@@ -303,26 +345,21 @@ function calcMarket(){
   const c=document.getElementById('mCond').value;
   const base={'Samsung A51':1050000,'Samsung A54':3200000,'Redmi Note 12':1650000,'Redmi Note 13':2100000,'iPhone 11':3400000,'iPhone 13':6800000};
   let p=base[m]||1500000;
-  if(gb===128) p+=250000;if(gb===256) p+=600000;
-  if(c==='good') p=Math.round(p*.88);if(c==='screen') p=Math.round(p*.62);
-  const low=p<1800000||c==='screen';
+  if(gb===128)p+=250000;if(gb===256)p+=600000;
+  if(c==='good')p=Math.round(p*.88);if(c==='screen')p=Math.round(p*.62);
   marketHtml=`
     <div style="margin-top:10px;padding:14px;border-radius:18px;background:rgba(255,230,0,.11);border:1.5px solid rgba(255,230,0,.55)">
       <small style="color:var(--muted)">${m}, ${gb} GB</small>
       <div style="font-size:25px;font-weight:950;color:var(--neon)">${p.toLocaleString('uz-UZ')} so‘m</div>
-      <div style="font-size:12px;margin-top:6px;color:${low?'#ff7ab6':'#86efac'}">
-        ${low?'🤖 Arzon ketmasligi uchun pastdagi Namangan lokatsiyalariga boring!':'🤖 Narxi yaxshi — quti/zaryadkasi bo‘lsa yanada qimmatroq ketadi.'}
-      </div>
     </div>
-    <a href="https://maps.google.com/?q=Namangan+Markaziy+Dehqon+Bozori" target="_blank" style="text-decoration:none"><button class="btn btn-glass">📍 Namangan bozor lokatsiyasi</button></a>
-    <a href="https://maps.google.com/?q=Namangan+telefon+dokonlari" target="_blank" style="text-decoration:none"><button class="btn btn-glass">🏪 Yaqin telefon do‘konlari</button></a>`;
+    <a href="https://maps.google.com/?q=Namangan+Markaziy+Dehqon+Bozori" target="_blank" style="text-decoration:none"><button class="btn btn-glass">📍 Namangan bozor lokatsiyasi</button></a>`;
   render();
 }
 
 function viewMarket(){
   return `
   <div class="card">
-    <h3>💰 Bozor narxi & AI Maslahatchi</h3>
+    <h3>💰 Bozor narxi (Namangan)</h3>
     <select id="mModel">
       <option>Samsung A51</option><option>Samsung A54</option>
       <option>Redmi Note 12</option><option>Redmi Note 13</option>
@@ -338,22 +375,19 @@ function viewMarket(){
 }
 
 const GAMES=[
-  {name:'Free Fire',pkg:'com.dts.freefireth',why:'Tezkor janglar, kuchsizroq telefonlarda ham yaxshi ishlaydi va do‘stlar bilan o‘ynashga zo‘r.',url:'https://play.google.com/store/apps/details?id=com.dts.freefireth'},
-  {name:'Brawl Stars',pkg:'com.supercell.brawlstars',why:'Qisqa 3v3 raundlar, kuchli qahramonlar va har kuni zeriktirmaydigan taktika.',url:'https://play.google.com/store/apps/details?id=com.supercell.brawlstars'},
-  {name:'Roblox',pkg:'com.roblox.client',why:'Ichida minglab rejimlar va o‘zingiz ham o‘yin yasash imkoniyati bor.',url:'https://play.google.com/store/apps/details?id=com.roblox.client'},
-  {name:'Qog‘oz – Qaychi – Tosh',internal:true,why:'Hech narsa tortmasdan shu ilovaning ichida do‘stlar bilan darhol o‘ynaysiz.'}
+  {name:'Free Fire',pkg:'com.dts.freefireth',why:'Tezkor janglar va do‘stlar bilan o‘ynashga zo‘r.',url:'https://play.google.com/store/apps/details?id=com.dts.freefireth'},
+  {name:'Brawl Stars',pkg:'com.supercell.brawlstars',why:'Qisqa 3v3 raundlar va kuchli qahramonlar.',url:'https://play.google.com/store/apps/details?id=com.supercell.brawlstars'},
+  {name:'Roblox',pkg:'com.roblox.client',why:'Minglab rejimlar va o‘yin yasash imkoniyati.',url:'https://play.google.com/store/apps/details?id=com.roblox.client'},
+  {name:'Qog‘oz – Qaychi – Tosh',internal:true,why:'Shu ilovaning ichida darhol o‘ynash mumkin.'}
 ];
 
 function launchGame(i){
   const g=GAMES[i];
   if(g.internal) return go('rps');
-  beep(620,0.08);
-  toast('🔎 '+g.name+' tekshirilmoqda...');
   const t0=Date.now();
   window.location.href='intent://#Intent;package='+g.pkg+';end';
   setTimeout(()=>{
     if(document.visibilityState==='visible'&&(Date.now()-t0<1900)){
-      beep(240,0.2);
       document.getElementById('mTitle').textContent=g.name+' tortilmabti';
       document.getElementById('mText').textContent='Telefoningizda '+g.name+' tortilmabdi, iltimos torting!';
       document.getElementById('mLink').href=g.url;
@@ -365,11 +399,11 @@ function launchGame(i){
 function viewGames(){
   return `
   <div class="card">
-    <h3>🎮 Nima o‘ynaysiz?</h3>
+    <h3>🎮 O‘yinlar</h3>
     ${GAMES.map((g,i)=>`
       <div class="game">
         <div class="game-t">${g.name}</div>
-        <div class="game-d"><b>Nega zo‘r:</b> ${g.why}</div>
+        <div class="game-d">${g.why}</div>
         <button class="btn ${g.internal?'btn-pink':'btn-neon'}" onclick="launchGame(${i})">▶️ O‘ynash</button>
       </div>`).join('')}
   </div>`;
@@ -379,20 +413,20 @@ const LBL={rock:'Tosh ✊',paper:'Qog‘oz ✋',scissors:'Qaychi ✌️'};
 function connectRps(){
   rpsRoom=(document.getElementById('rInp').value||'LEGEND-77').trim().toUpperCase();
   try{
-    if(rpsChan) rpsChan.close();
+    if(rpsChan)rpsChan.close();
     if('BroadcastChannel' in window){
       rpsChan=new BroadcastChannel('legend_qqt_'+rpsRoom);
       rpsChan.onmessage=e=>{if(e.data?.move){opMove=e.data.move;toast('Do‘stingiz yurdi!');}};
     }
   }catch(e){}
-  beep(780,0.09);toast('🔗 Xona: '+rpsRoom);
+  toast('🔗 Xona: '+rpsRoom);
 }
 function playRps(m){
   const op=opMove||['rock','paper','scissors'][Math.floor(Math.random()*3)];
   const friend=!!opMove;opMove=null;
-  if(rpsChan) try{rpsChan.postMessage({move:m})}catch(e){}
+  if(rpsChan)try{rpsChan.postMessage({move:m})}catch(e){}
   const win=(m===op)?0:((m==='rock'&&op==='scissors')||(m==='scissors'&&op==='paper')||(m==='paper'&&op==='rock'))?1:-1;
-  if(win===1){rpsScore.me++;beep(920,0.14);}else if(win===-1){rpsScore.op++;beep(260,0.14);}else{beep(500,0.08);}
+  if(win===1){rpsScore.me++;beep(920,0.14);}else if(win===-1){rpsScore.op++;beep(260,0.14);}
   document.getElementById('rSc').textContent=rpsScore.me+' : '+rpsScore.op;
   document.getElementById('rRes').innerHTML=`<b style="color:var(--neon)">${win===1?'🏆 Yutdingiz!':win===-1?'😅 Yutqazdingiz!':'🤝 Durang!'}</b><br><small style="color:var(--muted)">Siz: ${LBL[m]} • ${friend?'Do‘st':'Raqib'}: ${LBL[op]}</small>`;
 }
@@ -405,8 +439,7 @@ function viewRps(){
       <button class="btn btn-neon" style="width:auto;margin:0" onclick="connectRps()">Ulan</button>
     </div>
     <div class="arena">
-      <small style="color:var(--muted)">Hisob</small>
-      <div id="rSc" style="font-size:30px;font-weight:950;color:var(--neon);text-shadow:0 0 14px rgba(255,230,0,.5)">${rpsScore.me} : ${rpsScore.op}</div>
+      <div id="rSc" style="font-size:30px;font-weight:950;color:var(--neon)">${rpsScore.me} : ${rpsScore.op}</div>
       <div id="rRes" style="margin-top:6px;font-size:14px">Yurishni tanlang 👇</div>
     </div>
     <div class="g3">
@@ -419,12 +452,12 @@ function viewRps(){
 
 function render(){
   const a=document.getElementById('app');
-  if(tab==='diag') a.innerHTML=viewDiag();
-  else if(tab==='market') a.innerHTML=viewMarket();
-  else if(tab==='games') a.innerHTML=viewGames();
+  if(tab==='diag')a.innerHTML=viewDiag();
+  else if(tab==='market')a.innerHTML=viewMarket();
+  else if(tab==='games')a.innerHTML=viewGames();
   else a.innerHTML=viewRps();
 }
-render();initTouchPad();
+render();initTouchPad();detectSpecs();
 </script>
 </body>
 </html>
