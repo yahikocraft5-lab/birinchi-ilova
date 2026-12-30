@@ -1,1161 +1,430 @@
-[30.12.2026 11:46] Aura_the: <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gamer Hub — Crystal Glass Edition</title>
-  <style>
-    :root {
-      --glass: rgba(255, 255, 255, 0.08);
-      --glass-strong: rgba(255, 255, 255, 0.14);
-      --glass-border: rgba(255, 255, 255, 0.22);
-      --primary: #38bdf8;
-      --accent: #a855f7;
-      --pink: #ec4899;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --gold1: #ffe066;
-      --gold2: #f59e0b;
-      --radius: 24px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>UZBEK LEGEND — Neon Edition</title>
+<style>
+:root{
+  --bg:#04050a;
+  --neon:#ffe600;
+  --neon-soft:rgba(255,230,0,.22);
+  --cyan:#00f0ff;
+  --pink:#ff2a85;
+  --glass:rgba(255,255,255,.06);
+  --glass-2:rgba(12,15,26,.78);
+  --border:rgba(255,230,0,.26);
+  --txt:#f8fafc;
+  --muted:#9aa5b8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(circle at 50% -10%, rgba(255,230,0,.28), transparent 46%),
+    radial-gradient(circle at 12% 35%, rgba(0,240,255,.14), transparent 42%),
+    radial-gradient(circle at 88% 75%, rgba(255,42,133,.14), transparent 45%),
+    #04050a;
+  padding-top:env(safe-area-inset-top,0px);
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+/* Neon Intro */
+#intro{
+  position:fixed;inset:0;z-index:999;
+  display:flex;align-items:center;justify-content:center;padding:22px;
+  background:radial-gradient(circle at center, rgba(255,230,0,.14), rgba(4,5,10,.98) 70%);
+  backdrop-filter:blur(28px);
+  transition:opacity .65s ease, transform .65s ease, visibility .65s ease;
+}
+#intro.hide{opacity:0;transform:scale(1.08);visibility:hidden;pointer-events:none}
+.intro-box{
+  position:relative;width:100%;max-width:360px;text-align:center;
+  padding:32px 24px;border-radius:34px;
+  background:rgba(255,255,255,.05);
+  border:1.5px solid rgba(255,230,0,.75);
+  box-shadow:0 0 45px rgba(255,230,0,.35), 0 0 90px rgba(255,230,0,.14), inset 0 0 30px rgba(255,230,0,.12);
+  overflow:hidden;
+}
+.intro-box::before{
+  content:"";position:absolute;inset:-2px;border-radius:36px;
+  background:conic-gradient(from 0deg, transparent, var(--neon), var(--cyan), var(--pink), transparent);
+  animation:spin 3.2s linear infinite;z-index:-1;opacity:.65;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.intro-av{
+  width:104px;height:104px;border-radius:30px;object-fit:cover;object-position:center 20%;
+  border:2px solid var(--neon);box-shadow:0 0 32px rgba(255,230,0,.55);
+  margin:0 auto 14px;display:block;animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.intro-title{
+  margin:0;font-size:32px;font-weight:950;letter-spacing:3px;color:var(--neon);
+  text-shadow:0 0 14px rgba(255,230,0,.85), 0 0 36px rgba(255,230,0,.45);
+}
+.intro-sub{margin-top:8px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#fef08a;opacity:.9}
+.intro-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:22px;overflow:hidden}
+.intro-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),#fff,var(--cyan));box-shadow:0 0 16px var(--neon);animation:loadbar 2.2s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes loadbar{to{width:100%}}
 
-    body {
-      background: #060913;
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      overflow-x: hidden;
-    }
+/* Header */
+header{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;
+  background:rgba(4,5,10,.78);backdrop-filter:blur(22px);
+  border-bottom:1px solid rgba(255,230,0,.24);
+}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.brand-img{width:38px;height:38px;border-radius:13px;object-fit:cover;object-position:center 20%;border:1.5px solid var(--neon);box-shadow:0 0 14px rgba(255,230,0,.35)}
+.brand{font-size:16px;font-weight:950;letter-spacing:1px;color:var(--neon);text-shadow:0 0 12px rgba(255,230,0,.5)}
+.pill{padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;background:rgba(255,230,0,.14);border:1px solid rgba(255,230,0,.55);color:var(--neon);box-shadow:0 0 14px rgba(255,230,0,.2)}
 
-    /* Animated Neon Background Orbs */
-    .bg-orbs {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
+main{max-width:540px;margin:0 auto;padding:12px 12px 98px}
 
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.65;
-      animation: drift 14s infinite alternate ease-in-out;
-    }
+.card{
+  position:relative;
+  background:var(--glass);backdrop-filter:blur(22px);
+  border:1px solid var(--border);border-radius:26px;padding:16px;margin-bottom:14px;
+  box-shadow:0 16px 42px rgba(0,0,0,.55), inset 0 0 22px rgba(255,230,0,.04);
+}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--neon);text-shadow:0 0 10px rgba(255,230,0,.25)}
 
-    .orb1 { width: 280px; height: 280px; background: #0ea5e9; top: -60px; left: -60px; }
-    .orb2 { width: 320px; height: 320px; background: #9333ea; bottom: 10%; right: -80px; animation-delay: -4s; }
-    .orb3 { width: 240px; height: 240px; background: #ec4899; top: 45%; left: 10%; animation-delay: -8s; }
+.inp,select{
+  width:100%;padding:12px 14px;border-radius:16px;margin:6px 0;
+  border:1px solid rgba(255,255,255,.16);background:var(--glass-2);color:#fff;font-size:14px;outline:none;
+}
+.inp:focus,select:focus{border-color:var(--neon);box-shadow:0 0 14px rgba(255,230,0,.25)}
 
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 45px) scale(1.15); }
-    }
+.btn{
+  width:100%;padding:13px 14px;border:0;border-radius:16px;
+  font-weight:900;font-size:14px;cursor:pointer;margin:6px 0;transition:.14s transform, .2s box-shadow;
+}
+.btn:active{transform:scale(.97)}
+.btn-neon{background:linear-gradient(135deg,#ffe600,#ffb700);color:#06070c;box-shadow:0 0 22px rgba(255,230,0,.4)}
+.btn-cyan{background:linear-gradient(135deg,#00f0ff,#0284c7);color:#04111f;box-shadow:0 0 18px rgba(0,240,255,.3)}
+.btn-pink{background:linear-gradient(135deg,#ff2a85,#9333ea);color:#fff;box-shadow:0 0 18px rgba(255,42,133,.3)}
+.btn-glass{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
 
-    .app {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      position: relative;
-      z-index: 1;
-      padding-bottom: 100px;
-    }
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:rgba(10,13,24,.7);border:1px solid rgba(255,230,0,.22);border-radius:18px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--neon);text-shadow:0 0 10px rgba(255,230,0,.35)}
+.stat small{font-size:11px;color:var(--muted)}
 
-    /* Glass Header */
-    .header {
-      padding: 18px 18px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+.chk{display:flex;gap:10px;align-items:flex-start;padding:11px;border-radius:15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin-bottom:8px;font-size:13px}
+.chk input{margin-top:2px;accent-color:var(--neon)}
 
-    .header h1 {
-      font-size: 22px;
-      font-weight: 900;
-      background: linear-gradient(90deg, #fff, #7dd3fc, #f0abfc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.4px;
-    }
+/* Touch Tester */
+#touchPad{
+  width:100%;height:150px;border-radius:18px;
+  border:1.5px dashed rgba(255,230,0,.6);
+  background:rgba(0,0,0,.45);touch-action:none;display:block;margin-top:8px;
+}
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+.game{background:rgba(10,13,24,.72);border:1px solid rgba(255,230,0,.2);border-radius:20px;padding:14px;margin-bottom:10px}
+.game-t{font-weight:950;font-size:16px;color:var(--neon)}
+.game-d{font-size:13px;color:#d6dce8;line-height:1.45;margin:6px 0 10px}
 
-    .icon-pill {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      color: #fff;
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-    }
+.rps-b{padding:16px 6px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,230,0,.3);color:#fff;font-size:28px;cursor:pointer}
+.rps-b small{display:block;font-size:12px;font-weight:800;color:var(--neon);margin-top:4px}
+.arena{background:rgba(10,13,24,.76);border:1.5px solid rgba(255,230,0,.55);box-shadow:0 0 24px rgba(255,230,0,.16);border-radius:20px;padding:14px;text-align:center;margin:10px 0}
 
-    .badge-premium {
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 900;
-      background: linear-gradient(135deg, var(--gold1), var(--gold2));
-      color: #3a2300;
-      box-shadow: 0 0 20px rgba(255, 204, 0, 0.55);
-    }
+#toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:250;display:none;max-width:92%;padding:10px 16px;border-radius:15px;background:rgba(10,13,24,.96);border:1.5px solid var(--neon);color:var(--neon);font-size:13px;font-weight:800;text-align:center;box-shadow:0 0 22px rgba(255,230,0,.3)}
+#modal{position:fixed;inset:0;z-index:350;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.74);backdrop-filter:blur(12px)}
+.modal-c{width:100%;max-width:350px;background:rgba(10,13,24,.97);border:1.5px solid #ff2a85;box-shadow:0 0 36px rgba(255,42,133,.35);border-radius:26px;padding:22px;text-align:center}
 
-    .badge-free {
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--glass-strong);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      color: #fff;
-      cursor: pointer;
-    }
-
-    .page {
-      display: none;
-      padding: 0 16px;
-      animation: pageIn 0.3s cubic-bezier(.22,.61,.36,1);
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    @keyframes pageIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* Ultra Glass Card */
-    .card {
-      background: var(--glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.25);
-    }
-[30.12.2026 11:46] Aura_the: /* 3D Interactive Gold Card */
-    .gold-card {
-      background: linear-gradient(135deg, rgba(43,29,0,0.92) 0%, rgba(168,118,0,0.9) 40%, rgba(255,215,0,0.92) 72%, rgba(184,130,0,0.95) 100%);
-      color: #fff8df;
-      border-radius: 24px;
-      padding: 20px;
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 16px 38px rgba(255, 196, 0, 0.3), inset 0 1px 1px rgba(255,255,255,0.7);
-      border: 1px solid rgba(255, 240, 168, 0.7);
-      transition: transform 0.15s ease;
-      transform-style: preserve-3d;
-    }
-
-    .gold-card::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -60%;
-      width: 45%;
-      height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-      transform: rotate(25deg);
-      animation: gloss 3.6s infinite;
-    }
-
-    @keyframes gloss {
-      0% { left: -60%; }
-      55%, 100% { left: 135%; }
-    }
-
-    .gold-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .gold-chip {
-      width: 40px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #fff0a8, #c99714);
-      border: 1px solid rgba(255,255,255,0.8);
-    }
-
-    .gold-num {
-      font-size: 19px;
-      letter-spacing: 3px;
-      font-weight: 900;
-      margin-bottom: 14px;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.4);
-    }
-
-    .gold-bottom {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      text-transform: uppercase;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .stat-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat-box .val {
-      font-size: 19px;
-      font-weight: 900;
-      color: #7dd3fc;
-    }
-
-    .stat-box .lbl {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-      font-weight: 700;
-    }
-
-    /* Live FPS / Ping Strip */
-    .live-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .dot-live {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
-      margin-right: 6px;
-      animation: pulse 1.4s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-      margin: 10px 0 4px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(0, 0, 0, 0.32);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
-    }
-
-    .input-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .btn {
-      background: linear-gradient(135deg, rgba(56,189,248,0.9), rgba(147,51,234,0.9));
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
-      transition: transform 0.12s;
-    }
-
-    .btn:active { transform: scale(0.96); }
-
-    .btn.gold {
-      background: linear-gradient(135deg, var(--gold1), var(--gold2));
-      color: #3a2300;
-    }
-[30.12.2026 11:46] Aura_the: .btn.danger {
-      background: rgba(239, 68, 68, 0.22);
-      border: 1px solid rgba(239, 68, 68, 0.5);
-      color: #fecaca;
-    }
-
-    .btn.green {
-      background: linear-gradient(135deg, #22c55e, #0ea5e9);
-      color: #fff;
-    }
-
-    /* Game tiles */
-    .game-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .game-tile {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 18px;
-      padding: 14px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .game-tile.active {
-      border-color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.22);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-    }
-
-    .game-tile .ico { font-size: 28px; margin-bottom: 4px; }
-    .game-tile .name { font-size: 13px; font-weight: 800; }
-
-    /* Block Blast Board */
-    .bb-board {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin: 12px 0;
-      background: rgba(0, 0, 0, 0.35);
-      padding: 9px;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-
-    .bb-cell {
-      aspect-ratio: 1;
-      border-radius: 8px;
-      background: rgba(255,255,255,0.08);
-      cursor: pointer;
-      transition: 0.16s;
-    }
-
-    .bb-cell.filled {
-      background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
-      box-shadow: 0 0 12px rgba(168, 85, 247, 0.75);
-      transform: scale(0.95);
-    }
-
-    /* Drinks */
-    .drinks {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-    }
-    .drinks::-webkit-scrollbar { display: none; }
-
-    .drink-btn {
-      flex: 0 0 auto;
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .drink-btn.active {
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      border-color: transparent;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .quick-btn {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid var(--glass-border);
-      color: #fff;
-      border-radius: 14px;
-      padding: 12px 4px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* Battery */
-    .bat-wrap {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 10px 0;
-    }
-
-    .bat-icon {
-      width: 68px;
-      height: 36px;
-      border: 3px solid rgba(255,255,255,0.85);
-      border-radius: 9px;
-      padding: 3px;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .bat-icon::after {
-      content: "";
-      position: absolute;
-      right: -7px;
-      top: 8px;
-      width: 4px;
-      height: 14px;
-      background: rgba(255,255,255,0.85);
-      border-radius: 0 3px 3px 0;
-    }
-
-    .bat-fill {
-      height: 100%;
-      width: 50%;
-      background: #22c55e;
-      border-radius: 4px;
-      transition: width 0.4s ease;
-    }
-
-    .tip-item {
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-    .tip-item:last-child { border-bottom: none; }
-
-    /* Floating Glass Bottom Nav */
-    .nav {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 416px;
-      background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 10px 6px;
-      z-index: 50;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
-    }
-[30.12.2026 11:46] Aura_the: .nav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .nav-btn .ico { font-size: 20px; }
-    .nav-btn.active { color: #7dd3fc; text-shadow: 0 0 12px rgba(56,189,248,0.8); }
-
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-90px);
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      color: #fff;
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 100;
-      transition: transform 0.3s ease;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
-      white-space: nowrap;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-  </style>
+nav.bot{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(4,5,10,.88);backdrop-filter:blur(22px);
+  border-top:1px solid rgba(255,230,0,.25);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));
+}
+.nb{background:none;border:0;color:var(--muted);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nb span{font-size:20px}
+.nb.on{color:var(--neon);text-shadow:0 0 12px rgba(255,230,0,.6)}
+</style>
 </head>
 <body>
-  <div class="bg-orbs">
-    <div class="orb orb1"></div>
-    <div class="orb orb2"></div>
-    <div class="orb orb3"></div>
+
+<div id="intro" onclick="hideIntro()">
+  <div class="intro-box">
+    <img class="intro-av" src="icon.png" onerror="this.src='photo_2025-08-04_02-15-49.jpg';this.onerror=()=>this.style.display='none';" alt="UZBEK LEGEND">
+    <h1 class="intro-title">UZBEK LEGEND</h1>
+    <div class="intro-sub">Neon Yellow Edition • Tap to Enter</div>
+    <div class="intro-bar"><i></i></div>
   </div>
+</div>
 
-  <div class="toast" id="toast">Xabar</div>
-
-  <div class="app">
-    <div class="header">
-      <h1 id="pageTitle">Gamer Hub ✨</h1>
-      <div class="header-actions">
-        <button class="icon-pill" id="musicBtn" onclick="toggleFocusSound()" title="Fokus tovush">🎧</button>
-        <div id="statusBadge" class="badge-free" onclick="switchTab('settings')">💎 VIP</div>
-      </div>
-    </div>
-
-    <!-- ASOSIY -->
-    <div class="page active" id="tab-home">
-      <div id="goldCardHome" style="display:none;" class="gold-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
-        <div class="gold-top">
-          <div class="gold-chip"></div>
-          <div style="font-weight:900;letter-spacing:1.2px;">CRYSTAL GOLD 👑</div>
-        </div>
-        <div class="gold-num">VIP •••• •••• 2026</div>
-        <div class="gold-bottom">
-          <span>Premium Faol</span>
-          <span>Cheksiz ⚡</span>
-        </div>
-      </div>
-
-      <!-- 1-HOLAT: MA'LUMOT KIRITISH (SAQLANGACH YO'QOLADI) -->
-      <div class="card" id="setupFormCard">
-        <div style="font-weight:900;font-size:17px;margin-bottom:4px;">📱 Yangi telefon / Profil</div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Ma'lumotlarni kiriting va saqlang — keyin bu oyna yashirinadi.</div>
-        <div class="grid-2">
-          <div>
-            <label>Vazn (kg)</label>
-            <input type="number" id="inWeight" placeholder="65" />
-          </div>
-          <div>
-            <label>Bo'y (sm)</label>
-            <input type="number" id="inHeight" placeholder="175" />
-          </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label>Jins</label>
-            <select id="inGender">
-              <option value="Erkak">Erkak</option>
-              <option value="Ayol">Ayol</option>
-            </select>
-          </div>
-          <div>
-            <label>Kunlik o'yin (soat)</label>
-            <input type="number" id="inHours" placeholder="2" step="0.5" />
-          </div>
-        </div>
-        <label>Telefon nomi</label>
-        <input type="text" id="inPhone" placeholder="Masalan: Samsung A54, Redmi Note 12..." />
-        <button class="btn green" style="width:100%;margin-top:14px;" onclick="saveProfile()">Saqlash va boshlash 🚀</button>
-      </div>
-
-      <!-- 2-HOLAT: SAQLANGANDAN KEYINGI SHAFfOF REJIM -->
-      <div id="afterSaveView" style="display:none;">
-        <div class="live-strip">
-          <div><span class="dot-live"></span><span id="liveFps">FPS: 60</span></div>
-          <div style="color:#a7f3d0;" id="livePing">Ping: 24 ms</div>
-          <div style="color:#fde68a;" id="liveRam">RAM: 62%</div>
-        </div>
-[30.12.2026 11:46] Aura_the: <div class="card">
-          <div style="font-weight:800;font-size:15px;margin-bottom:8px;">👤 Mening profilim</div>
-          <div class="grid-2">
-            <div class="stat-box">
-              <div class="val" id="showWeight">-- kg</div>
-              <div class="lbl">⚖️ Vazn</div>
-            </div>
-            <div class="stat-box">
-              <div class="val" id="showHeight">-- sm</div>
-              <div class="lbl">📏 Bo'y</div>
-            </div>
-            <div class="stat-box">
-              <div class="val" id="showHours">-- soat</div>
-              <div class="lbl">⏱ Kunlik o'yin</div>
-            </div>
-            <div class="stat-box">
-              <div class="val" id="showBmi">--</div>
-              <div class="lbl">💪 BMI indeks</div>
-            </div>
-          </div>
-          <div style="margin-top:10px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;">
-            <span>Jins: <b style="color:#fff;" id="showGender">-</b></span>
-            <span>Tel: <b style="color:#fff;" id="showPhone">-</b></span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="font-weight:900;font-size:16px;">🎮 Hozir nima o'yin o'ynaysiz?</div>
-          <div class="game-grid">
-            <div class="game-tile" onclick="selectGame('Block Blast', this)">
-              <div class="ico">🧩</div>
-              <div class="name">Block Blast</div>
-            </div>
-            <div class="game-tile" onclick="selectGame('Free Fire', this)">
-              <div class="ico">🔥</div>
-              <div class="name">Free Fire</div>
-            </div>
-            <div class="game-tile" onclick="selectGame('Roblox', this)">
-              <div class="ico">🟥</div>
-              <div class="name">Roblox</div>
-            </div>
-            <div class="game-tile" onclick="selectGame('PUBG Mobile', this)">
-              <div class="ico">🎯</div>
-              <div class="name">PUBG Mobile</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="font-weight:900;font-size:15px;margin-bottom:8px;">⚡ Boost & Taymer (<span id="activeGameName">Block Blast</span>)</div>
-          <div class="grid-2" style="margin-bottom:10px;">
-            <div class="stat-box">
-              <div class="val" id="timerDisplay">00:00</div>
-              <div class="lbl">⏱ O'yin vaqti</div>
-            </div>
-            <button class="btn" onclick="toggleTimer()" id="timerBtn">▶ Boshlash</button>
-          </div>
-          <button class="btn gold" style="width:100%;" onclick="boostPhone()">🚀 Turbo Boost (FPS + RAM)</button>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="font-weight:900;font-size:15px;">🧩 Block Blast (Mini o'yin)</div>
-            <div style="font-size:13px;font-weight:900;color:var(--gold1);">Ball: <span id="bbScore">0</span></div>
-          </div>
-          <div style="font-size:11px;color:var(--muted);margin-top:2px;">Kataklarni bosing! Qator to'lsa tovush bilan portlaydi 💥</div>
-          <div class="bb-board" id="bbBoard"></div>
-          <button class="btn" style="width:100%;" onclick="initBlockBlast()">🔄 Qaytadan boshlash</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- SUV & ENERGIYA -->
-    <div class="page" id="tab-drinks">
-      <div class="card" style="text-align:center;">
-        <div style="font-size:13px;color:var(--muted);font-weight:700;">Bugungi ichilgan suyuqlik</div>
-        <div style="font-size:36px;font-weight:900;color:#7dd3fc;margin:6px 0;">
-          <span id="totalMl">0</span> / <span id="goalMl">2000</span> ml
-        </div>
-        <div style="font-size:13px;font-weight:700;">O'yin paytida suv ichishni unutmang 💧</div>
-      </div>
-[30.12.2026 11:46] Aura_the: <div class="card">
-        <div style="font-weight:800;font-size:14px;margin-bottom:8px;">Ichimlikni tanlang:</div>
-        <div class="drinks" id="drinkList"></div>
-        <div class="quick-grid">
-          <button class="quick-btn" onclick="addDrink(200)">+200 ml</button>
-          <button class="quick-btn" onclick="addDrink(350)">+350 ml</button>
-          <button class="quick-btn" onclick="addDrink(500)">+500 ml</button>
-          <button class="quick-btn" onclick="addCustomDrink()">➕ Boshqa</button>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="stat-box" style="padding:14px;">
-          <div class="val" id="coffeeMl" style="color:#fcd34d;">0 ml</div>
-          <div class="lbl">☕ Bugungi kofe</div>
-        </div>
-        <div class="stat-box" style="padding:14px;">
-          <div class="val" id="energyMl" style="color:#f472b6;">0 ml</div>
-          <div class="lbl">⚡ Bugungi energiya</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- BATAREYA -->
-    <div class="page" id="tab-battery">
-      <div class="card">
-        <div style="font-weight:800;font-size:16px;margin-bottom:6px;">🔋 Batareyani tekshirish</div>
-        <div class="bat-wrap">
-          <div class="bat-icon"><div class="bat-fill" id="batFill"></div></div>
-          <div>
-            <div style="font-size:26px;font-weight:900;" id="batLevel">--%</div>
-            <div style="font-size:12px;color:var(--muted);" id="batState">Tekshirish tugmasini bosing</div>
-          </div>
-        </div>
-        <button class="btn" style="width:100%;margin-top:8px;" onclick="checkBattery()">Batareyani hozir tekshirish</button>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:800;font-size:16px;margin-bottom:6px;">⚡ To'g'ri zaryadga qo'yish qo'llanmasi</div>
-        <div class="tip-item"><b>1. 20% – 80% qoidasi:</b> 0% gacha tushirmang, 20% da qo'yib 80–90% da oling.</div>
-        <div class="tip-item"><b>2. Zaryadda o'yin o'ynamang:</b> Telefon qizib ketadi va batareya tez eskiradi.</div>
-        <div class="tip-item"><b>3. G'ilofni yechib qo'ying:</b> Zaryad olayotganda telefon sovuq turishi muhim.</div>
-        <div class="tip-item"><b>4. Original kabel ishlating:</b> Sifatsiz zaryadchik batareyaga zarar yetkazadi.</div>
-      </div>
-    </div>
-
-    <!-- SOZLAMALAR -->
-    <div class="page" id="tab-settings">
-      <div id="premiumBanner" class="card" style="background:linear-gradient(135deg,rgba(14,165,233,0.45),rgba(147,51,234,0.45));">
-        <div style="font-size:18px;font-weight:900;margin-bottom:4px;">💎 Gold Karta & Premium</div>
-        <div style="font-size:13px;opacity:0.92;line-height:1.4;">
-          Kofe, Energetik, Choy, Sharbat va yaltiroq <b>Gold Karta</b>ni ochish uchun pastdagi maydonga kodingizni kiriting.
-        </div>
-      </div>
-
-      <div id="goldCardSettings" style="display:none;" class="gold-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
-        <div class="gold-top">
-          <div class="gold-chip"></div>
-          <div style="font-weight:900;">CRYSTAL GOLD</div>
-        </div>
-        <div class="gold-num">VIP 8888 9999 2026</div>
-        <div class="gold-bottom">
-          <span>Barcha imkoniyatlar ochiq</span>
-          <span>VIP ★</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:800;font-size:15px;">🔑 Kodingiz bormi?</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:3px;">Maxsus kodni kiriting va faollashtiring</div>
-        <div class="input-row">
-          <input type="text" id="promoInput" placeholder="Kodni kiriting..." autocomplete="off" />
-          <button class="btn gold" onclick="checkPromoCode()">Faollashtirish</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:800;font-size:15px;margin-bottom:8px;">📱 Telefon va profilni boshqarish</div>
-[30.12.2026 11:46] Aura_the: <button class="btn danger" style="width:100%;margin-bottom:8px;" onclick="logoutNewPhone()">🚪 Chiqish / Yangi telefon sozlash</button>
-        <button class="btn" style="width:100%;background:rgba(255,255,255,0.12);" onclick="resetDrinks()">🧹 Bugungi ichimliklarni tozalash</button>
-      </div>
-    </div>
-
-    <!-- Floating Glass Bottom Nav -->
-    <div class="nav">
-      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
-        <span class="ico">🎮</span>
-        <span>O'yin</span>
-      </button>
-      <button class="nav-btn" id="nav-drinks" onclick="switchTab('drinks')">
-        <span class="ico">⚡</span>
-        <span>Energiya</span>
-      </button>
-      <button class="nav-btn" id="nav-battery" onclick="switchTab('battery')">
-        <span class="ico">🔋</span>
-        <span>Batareya</span>
-      </button>
-      <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
-        <span class="ico">⚙️</span>
-        <span>Sozlamalar</span>
-      </button>
-    </div>
+<header>
+  <div class="brand-wrap">
+    <img class="brand-img" src="icon.png" onerror="this.src='photo_2025-08-04_02-15-49.jpg';this.onerror=()=>this.style.display='none';" alt="Logo">
+    <div class="brand">UZBEK LEGEND</div>
   </div>
+  <div class="pill" id="topBat">⚡ NEON</div>
+</header>
 
-  <script>
-    const DRINKS = [
-      { id: "suv", name: "Suv", icon: "💧", premium: false },
-      { id: "kofe", name: "Kofe", icon: "☕", premium: true },
-      { id: "energiya", name: "Energetik", icon: "⚡", premium: true },
-      { id: "choy", name: "Choy", icon: "🍵", premium: true },
-      { id: "sharbat", name: "Sharbat", icon: "🧃", premium: true }
-    ];
+<main id="app"></main>
 
-    const SECRET_HASH = "Nzc3MQ==";
+<nav class="bot">
+  <button class="nb on" data-t="diag" onclick="go('diag')"><span>🌡️</span>Telefon</button>
+  <button class="nb" data-t="market" onclick="go('market')"><span>💰</span>Bozor</button>
+  <button class="nb" data-t="games" onclick="go('games')"><span>🎮</span>O‘yinlar</button>
+  <button class="nb" data-t="rps" onclick="go('rps')"><span>✊</span>QQT</button>
+</nav>
 
-    let state = JSON.parse(localStorage.getItem("gamer_hub_crystal_v4")) || {
-      isSetupDone: false,
-      premium: false,
-      goal: 2000,
-      selectedDrink: "suv",
-      selectedGame: "Block Blast",
-      logs: [],
-      profile: { weight: "", height: "", gender: "Erkak", hours: "", phone: "" }
+<div id="toast"></div>
+
+<div id="modal">
+  <div class="modal-c">
+    <div style="font-size:42px">🚨</div>
+    <h3 id="mTitle" style="margin:6px 0;color:#ff7ab6">O‘yin tortilmagan</h3>
+    <p id="mText" style="font-size:13px;color:#e2e8f0">Telefoningizni tekshirdik: bu o‘yin tortilmabdi, torting!</p>
+    <a id="mLink" href="#" target="_blank" style="text-decoration:none"><button class="btn btn-neon">📥 Yuklab olish</button></a>
+    <button class="btn btn-glass" onclick="document.getElementById('modal').style.display='none'">Yopish</button>
+  </div>
+</div>
+
+<script>
+let tab='diag';
+let bat={level:null,charging:false};
+let tempMsg='Normal (33–36°C)';
+let marketHtml='';
+let rpsRoom='LEGEND-77';
+let rpsScore={me:0,op:0};
+let rpsChan=null;
+let opMove=null;
+let audioCtx=null;
+
+function beep(freq=660,dur=0.09){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='triangle';o.frequency.value=freq;g.gain.value=0.06;
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
+}
+
+function hideIntro(){
+  beep(880,0.12);
+  document.getElementById('intro').classList.add('hide');
+}
+setTimeout(hideIntro,2300);
+
+function toast(m){
+  const el=document.getElementById('toast');
+  el.textContent=m;el.style.display='block';
+  clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2800);
+}
+
+if('getBattery' in navigator){
+  navigator.getBattery().then(b=>{
+    const upd=()=>{
+      bat.level=Math.round(b.level*100);
+      bat.charging=b.charging;
+      tempMsg=b.charging?'Zaryadda — biroz qizishi mumkin (38–41°C)':'Normal (33–36°C)';
+      document.getElementById('topBat').textContent='⚡ '+bat.level+'%';
+      if(tab==='diag') render();
     };
+    upd();b.addEventListener('levelchange',upd);b.addEventListener('chargingchange',upd);
+  }).catch(()=>{});
+}
 
-    let timerInt = null;
-    let timerSeconds = 0;
-    let bbScore = 0;
-    let bbGrid = Array(36).fill(false);
-    let audioCtx = null;
-    let focusOsc = null;
-    let boosted = false;
+function go(t){
+  beep(520,0.06);
+  tab=t;
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  render();
+  if(t==='diag') initTouchPad();
+}
 
-    function playBeep(freq = 520, dur = 0.08, type = "sine") {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = type;
-        o.frequency.value = freq;
-        g.gain.setValueAtTime(0.12, audioCtx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        o.connect(g);
-        g.connect(audioCtx.destination);
-        o.start();
-        o.stop(audioCtx.currentTime + dur);
-      } catch (e) {}
+function runHeat(){
+  beep(740,0.1);
+  const s=performance.now();
+  let n=0;for(let i=0;i<3200000;i++) n+=Math.sqrt(i);
+  const ms=Math.round(performance.now()-s);
+  tempMsg=ms<85?'Sovuq / Zo‘r (~33–35°C)':ms<170?'O‘rtacha (~36–39°C)':'Yuklama yuqori — qizishi mumkin (~40–44°C)';
+  toast('🌡️ '+tempMsg);
+  render();initTouchPad();
+}
+
+function initTouchPad(){
+  const c=document.getElementById('touchPad');
+  if(!c) return;
+  const ctx=c.getContext('2d');
+  c.width=c.clientWidth;c.height=c.clientHeight;
+  ctx.fillStyle='#9aa5b8';ctx.font='600 12px system-ui';ctx.textAlign='center';
+  ctx.fillText('Barmoq bilan chizing — sensor uzilmayaptimi tekshiring',c.width/2,c.height/2);
+  let draw=false;
+  const pos=e=>{
+    const r=c.getBoundingClientRect();
+    const p=e.touches?e.touches[0]:e;
+    return {x:p.clientX-r.left,y:p.clientY-r.top};
+  };
+  c.onpointerdown=e=>{draw=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);};
+  c.onpointermove=e=>{
+    if(!draw) return;const p=pos(e);
+    ctx.strokeStyle='#ffe600';ctx.lineWidth=4;ctx.lineCap='round';
+    ctx.shadowColor='#ffe600';ctx.shadowBlur=10;
+    ctx.lineTo(p.x,p.y);ctx.stroke();ctx.beginPath();ctx.moveTo(p.x,p.y);
+  };
+  window.addEventListener('pointerup',()=>draw=false,{once:false});
+}
+
+function viewDiag(){
+  return `
+  <div class="card">
+    <h3>🌡️ Issiqlik, Sensor & Sozlamalar</h3>
+    <div class="g3">
+      <div class="stat"><b>${bat.level!==null?bat.level+'%':'—'}</b><small>${bat.charging?'Zaryadda ⚡':'Batareya'}</small></div>
+      <div class="stat"><b style="color:var(--cyan)">${navigator.hardwareConcurrency||'?'}</b><small>CPU yadro</small></div>
+      <div class="stat"><b style="color:var(--pink)">${navigator.deviceMemory?navigator.deviceMemory+'GB':'—'}</b><small>RAM (taxm.)</small></div>
+    </div>
+    <div style="margin-top:10px;padding:11px;border-radius:16px;background:rgba(255,230,0,.09);border:1px solid rgba(255,230,0,.35);font-size:13px">
+      <b>Harorat:</b> ${tempMsg}<br>
+      <small style="color:var(--muted)">Ekran: ${screen.width}×${screen.height}</small>
+    </div>
+    <canvas id="touchPad"></canvas>
+    <button class="btn btn-neon" onclick="runHeat()">🔥 Qizish & Tezkorlik Testi</button>
+    <button class="btn btn-glass" onclick="toast('Kodlar: *#0*# (Samsung) yoki *#*#4636#*#*')">⚙️ Servis kodlarini ko‘rish</button>
+  </div>
+  <div class="card">
+    <h3>🔍 Eski/yangi va ekran almashganmi?</h3>
+    <label class="chk"><input type="checkbox"><span>Korpus chetida yelim izi yoki yorug‘lik chiqishi yo‘q.</span></label>
+    <label class="chk"><input type="checkbox"><span>Chizish testida chiziq uzilmasdan silliq tushdi.</span></label>
+    <label class="chk"><input type="checkbox"><span>O‘yinda kamera atrofi haddan tashqari qizib ketmaydi.</span></label>
+  </div>`;
+}
+
+function calcMarket(){
+  beep(700,0.09);
+  const m=document.getElementById('mModel').value;
+  const gb=Number(document.getElementById('mGb').value);
+  const c=document.getElementById('mCond').value;
+  const base={'Samsung A51':1050000,'Samsung A54':3200000,'Redmi Note 12':1650000,'Redmi Note 13':2100000,'iPhone 11':3400000,'iPhone 13':6800000};
+  let p=base[m]||1500000;
+  if(gb===128) p+=250000;if(gb===256) p+=600000;
+  if(c==='good') p=Math.round(p*.88);if(c==='screen') p=Math.round(p*.62);
+  const low=p<1800000||c==='screen';
+  marketHtml=`
+    <div style="margin-top:10px;padding:14px;border-radius:18px;background:rgba(255,230,0,.11);border:1.5px solid rgba(255,230,0,.55)">
+      <small style="color:var(--muted)">${m}, ${gb} GB</small>
+      <div style="font-size:25px;font-weight:950;color:var(--neon)">${p.toLocaleString('uz-UZ')} so‘m</div>
+      <div style="font-size:12px;margin-top:6px;color:${low?'#ff7ab6':'#86efac'}">
+        ${low?'🤖 Arzon ketmasligi uchun pastdagi Namangan lokatsiyalariga boring!':'🤖 Narxi yaxshi — quti/zaryadkasi bo‘lsa yanada qimmatroq ketadi.'}
+      </div>
+    </div>
+    <a href="https://maps.google.com/?q=Namangan+Markaziy+Dehqon+Bozori" target="_blank" style="text-decoration:none"><button class="btn btn-glass">📍 Namangan bozor lokatsiyasi</button></a>
+    <a href="https://maps.google.com/?q=Namangan+telefon+dokonlari" target="_blank" style="text-decoration:none"><button class="btn btn-glass">🏪 Yaqin telefon do‘konlari</button></a>`;
+  render();
+}
+
+function viewMarket(){
+  return `
+  <div class="card">
+    <h3>💰 Bozor narxi & AI Maslahatchi</h3>
+    <select id="mModel">
+      <option>Samsung A51</option><option>Samsung A54</option>
+      <option>Redmi Note 12</option><option>Redmi Note 13</option>
+      <option>iPhone 11</option><option>iPhone 13</option>
+    </select>
+    <div class="g2">
+      <select id="mGb"><option value="64">64 GB</option><option value="128" selected>128 GB</option><option value="256">256 GB</option></select>
+      <select id="mCond"><option value="ideal">Ideal</option><option value="good">Yaxshi</option><option value="screen">Ekran almashgan</option></select>
+    </div>
+    <button class="btn btn-neon" onclick="calcMarket()">📊 Narxni hisoblash</button>
+    ${marketHtml}
+  </div>`;
+}
+
+const GAMES=[
+  {name:'Free Fire',pkg:'com.dts.freefireth',why:'Tezkor janglar, kuchsizroq telefonlarda ham yaxshi ishlaydi va do‘stlar bilan o‘ynashga zo‘r.',url:'https://play.google.com/store/apps/details?id=com.dts.freefireth'},
+  {name:'Brawl Stars',pkg:'com.supercell.brawlstars',why:'Qisqa 3v3 raundlar, kuchli qahramonlar va har kuni zeriktirmaydigan taktika.',url:'https://play.google.com/store/apps/details?id=com.supercell.brawlstars'},
+  {name:'Roblox',pkg:'com.roblox.client',why:'Ichida minglab rejimlar va o‘zingiz ham o‘yin yasash imkoniyati bor.',url:'https://play.google.com/store/apps/details?id=com.roblox.client'},
+  {name:'Qog‘oz – Qaychi – Tosh',internal:true,why:'Hech narsa tortmasdan shu ilovaning ichida do‘stlar bilan darhol o‘ynaysiz.'}
+];
+
+function launchGame(i){
+  const g=GAMES[i];
+  if(g.internal) return go('rps');
+  beep(620,0.08);
+  toast('🔎 '+g.name+' tekshirilmoqda...');
+  const t0=Date.now();
+  window.location.href='intent://#Intent;package='+g.pkg+';end';
+  setTimeout(()=>{
+    if(document.visibilityState==='visible'&&(Date.now()-t0<1900)){
+      beep(240,0.2);
+      document.getElementById('mTitle').textContent=g.name+' tortilmabti';
+      document.getElementById('mText').textContent='Telefoningizda '+g.name+' tortilmabdi, iltimos torting!';
+      document.getElementById('mLink').href=g.url;
+      document.getElementById('modal').style.display='flex';
     }
+  },1200);
+}
 
-    function toggleFocusSound() {
-      const btn = document.getElementById("musicBtn");
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (focusOsc) {
-          focusOsc.stop();
-          focusOsc = null;
-          btn.textContent = "🎧";
-          showToast("🔇 Fokus tovush o'chirildi");
-        } else {
-          focusOsc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          focusOsc.type = "sine";
-          focusOsc.frequency.value = 174;
-          gain.gain.value = 0.04;
-          focusOsc.connect(gain);
-          gain.connect(audioCtx.destination);
-          focusOsc.start();
-          btn.textContent = "🔊";
-          showToast("🎵 O'yin fokus tovushi yoqildi");
-        }
-      } catch (e) {}
+function viewGames(){
+  return `
+  <div class="card">
+    <h3>🎮 Nima o‘ynaysiz?</h3>
+    ${GAMES.map((g,i)=>`
+      <div class="game">
+        <div class="game-t">${g.name}</div>
+        <div class="game-d"><b>Nega zo‘r:</b> ${g.why}</div>
+        <button class="btn ${g.internal?'btn-pink':'btn-neon'}" onclick="launchGame(${i})">▶️ O‘ynash</button>
+      </div>`).join('')}
+  </div>`;
+}
+
+const LBL={rock:'Tosh ✊',paper:'Qog‘oz ✋',scissors:'Qaychi ✌️'};
+function connectRps(){
+  rpsRoom=(document.getElementById('rInp').value||'LEGEND-77').trim().toUpperCase();
+  try{
+    if(rpsChan) rpsChan.close();
+    if('BroadcastChannel' in window){
+      rpsChan=new BroadcastChannel('legend_qqt_'+rpsRoom);
+      rpsChan.onmessage=e=>{if(e.data?.move){opMove=e.data.move;toast('Do‘stingiz yurdi!');}};
     }
+  }catch(e){}
+  beep(780,0.09);toast('🔗 Xona: '+rpsRoom);
+}
+function playRps(m){
+  const op=opMove||['rock','paper','scissors'][Math.floor(Math.random()*3)];
+  const friend=!!opMove;opMove=null;
+  if(rpsChan) try{rpsChan.postMessage({move:m})}catch(e){}
+  const win=(m===op)?0:((m==='rock'&&op==='scissors')||(m==='scissors'&&op==='paper')||(m==='paper'&&op==='rock'))?1:-1;
+  if(win===1){rpsScore.me++;beep(920,0.14);}else if(win===-1){rpsScore.op++;beep(260,0.14);}else{beep(500,0.08);}
+  document.getElementById('rSc').textContent=rpsScore.me+' : '+rpsScore.op;
+  document.getElementById('rRes').innerHTML=`<b style="color:var(--neon)">${win===1?'🏆 Yutdingiz!':win===-1?'😅 Yutqazdingiz!':'🤝 Durang!'}</b><br><small style="color:var(--muted)">Siz: ${LBL[m]} • ${friend?'Do‘st':'Raqib'}: ${LBL[op]}</small>`;
+}
+function viewRps(){
+  return `
+  <div class="card">
+    <h3>✊✌️✋ Qog‘oz – Qaychi – Tosh</h3>
+    <div style="display:flex;gap:6px">
+      <input class="inp" id="rInp" value="${rpsRoom}" style="margin:0;text-transform:uppercase">
+      <button class="btn btn-neon" style="width:auto;margin:0" onclick="connectRps()">Ulan</button>
+    </div>
+    <div class="arena">
+      <small style="color:var(--muted)">Hisob</small>
+      <div id="rSc" style="font-size:30px;font-weight:950;color:var(--neon);text-shadow:0 0 14px rgba(255,230,0,.5)">${rpsScore.me} : ${rpsScore.op}</div>
+      <div id="rRes" style="margin-top:6px;font-size:14px">Yurishni tanlang 👇</div>
+    </div>
+    <div class="g3">
+      <button class="rps-b" onclick="playRps('rock')">✊<small>Tosh</small></button>
+      <button class="rps-b" onclick="playRps('paper')">✋<small>Qog‘oz</small></button>
+      <button class="rps-b" onclick="playRps('scissors')">✌️<small>Qaychi</small></button>
+    </div>
+  </div>`;
+}
 
-    function tiltCard(e, el) {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform = perspective(600px) rotateY(${x * 16}deg) rotateX(${-y * 16}deg);
-    }
-
-    function resetTilt(el) {
-      el.style.transform = "perspective(600px) rotateY(0) rotateX(0)";
-    }
-
-    function saveState() {
-      localStorage.setItem("gamer_hub_crystal_v4", JSON.stringify(state));
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
-    }
-[30.12.2026 11:46] Aura_the: function switchTab(tab) {
-      playBeep(440, 0.05);
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + tab).classList.add("active");
-      document.getElementById("nav-" + tab).classList.add("active");
-      const titles = { home: "Gamer Hub ✨", drinks: "Suv & Energiya", battery: "Batareya", settings: "Sozlamalar" };
-      document.getElementById("pageTitle").textContent = titles[tab];
-    }
-
-    function saveProfile() {
-      const w = document.getElementById("inWeight").value.trim();
-      const h = document.getElementById("inHeight").value.trim();
-      const g = document.getElementById("inGender").value;
-      const hrs = document.getElementById("inHours").value.trim();
-      const ph = document.getElementById("inPhone").value.trim();
-
-      if (!w  !h  !ph) {
-        showToast("Iltimos, vazn, bo'y va telefon nomini kiriting!");
-        return;
-      }
-
-      playBeep(660, 0.12, "triangle");
-      state.profile = { weight: w, height: h, gender: g, hours: hrs || "2", phone: ph };
-      state.isSetupDone = true;
-      saveState();
-      showToast("✅ Saqlandi! Endi o'yinni tanlang 🎮");
-      render();
-    }
-
-    function logoutNewPhone() {
-      if (confirm("Hamma ma'lumotlardan chiqib, yangi telefon sozlamoqchimisiz?")) {
-        state.isSetupDone = false;
-        state.profile = { weight: "", height: "", gender: "Erkak", hours: "", phone: "" };
-        saveState();
-        switchTab("home");
-        showToast("📱 Yangi telefon uchun ma'lumotlarni kiriting!");
-        render();
-      }
-    }
-
-    function selectGame(name, el) {
-      playBeep(580, 0.06);
-      state.selectedGame = name;
-      saveState();
-      document.querySelectorAll(".game-tile").forEach(t => t.classList.remove("active"));
-      el.classList.add("active");
-      document.getElementById("activeGameName").textContent = name;
-      showToast(🎮 ${name} tanlandi!);
-    }
-
-    function toggleTimer() {
-      playBeep(520, 0.06);
-      const btn = document.getElementById("timerBtn");
-      if (timerInt) {
-        clearInterval(timerInt);
-        timerInt = null;
-        btn.textContent = "▶ Davom";
-      } else {
-        btn.textContent = "⏸ Pauza";
-        timerInt = setInterval(() => {
-          timerSeconds++;
-          const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
-          const s = String(timerSeconds % 60).padStart(2, "0");
-          document.getElementById("timerDisplay").textContent = ${m}:${s};
-        }, 1000);
-      }
-    }
-
-    function boostPhone() {
-      boosted = true;
-      playBeep(880, 0.14, "sawtooth");
-      document.getElementById("liveFps").textContent = "FPS: 120 ⚡";
-      document.getElementById("livePing").textContent = "Ping: 14 ms";
-      document.getElementById("liveRam").textContent = "RAM: 38%";
-      showToast("🚀 Turbo Boost yoqildi! 120 FPS rejim");
-    }
-
-    setInterval(() => {
-      if (!state.isSetupDone) return;
-      const fpsBase = boosted ? 116 : 58;
-      const fps = fpsBase + Math.floor(Math.random() * 6);
-      const ping = (boosted ? 12 : 22) + Math.floor(Math.random() * 8);
-      document.getElementById("liveFps").textContent = FPS: ${fps};
-      document.getElementById("livePing").textContent = Ping: ${ping} ms;
-    }, 2200);
-
-    function initBlockBlast() {
-      bbScore = 0;
-      bbGrid = Array(36).fill(false);
-      document.getElementById("bbScore").textContent = bbScore;
-      renderBlockBlast();
-    }
-
-    function renderBlockBlast() {
-      const board = document.getElementById("bbBoard");
-      board.innerHTML = "";
-      bbGrid.forEach((filled, idx) => {
-        const cell = document.createElement("div");
-        cell.className = "bb-cell" + (filled ? " filled" : "");
-        cell.onclick = () => {
-          playBeep(filled ? 300 : 620, 0.05);
-          bbGrid[idx] = !bbGrid[idx];
-          checkBlockRows();
-          renderBlockBlast();
-        };
-        board.appendChild(cell);
-      });
-    }
-[30.12.2026 11:46] Aura_the: function checkBlockRows() {
-      for (let r = 0; r < 6; r++) {
-        let full = true;
-        for (let c = 0; c < 6; c++) {
-          if (!bbGrid[r * 6 + c]) full = false;
-        }
-        if (full) {
-          for (let c = 0; c < 6; c++) bbGrid[r * 6 + c] = false;
-          bbScore += 100;
-          playBeep(920, 0.16, "triangle");
-          document.getElementById("bbScore").textContent = bbScore;
-          showToast("💥 Qator portladi! +100 ball!");
-        }
-      }
-    }
-
-    function checkPromoCode() {
-      const input = document.getElementById("promoInput").value.trim().replace(/\s+/g, "");
-      if (!input) {
-        showToast("Iltimos, kodni kiriting!");
-        return;
-      }
-      if (btoa(input) === SECRET_HASH) {
-        state.premium = true;
-        saveState();
-        document.getElementById("promoInput").value = "";
-        playBeep(1040, 0.2, "triangle");
-        showToast("🎉 Tabriklaymiz! Crystal Gold Karta faollashdi!");
-        render();
-      } else {
-        playBeep(220, 0.12, "sawtooth");
-        showToast("❌ Kod noto'g'ri, qaytadan urinib ko'ring!");
-      }
-    }
-
-    function renderDrinks() {
-      const list = document.getElementById("drinkList");
-      list.innerHTML = "";
-      DRINKS.forEach(d => {
-        const locked = d.premium && !state.premium;
-        const btn = document.createElement("button");
-        btn.className = "drink-btn" + (state.selectedDrink === d.id ? " active" : "");
-        btn.innerHTML = ${d.icon} ${d.name}${locked ? " 🔒" : ""};
-        btn.onclick = () => {
-          if (locked) {
-            showToast("🔒 Sozlamalarda Gold Karta kodini faollashtiring!");
-            switchTab("settings");
-            return;
-          }
-          playBeep(500, 0.05);
-          state.selectedDrink = d.id;
-          saveState();
-          render();
-        };
-        list.appendChild(btn);
-      });
-    }
-
-    function addDrink(amount) {
-      const drink = DRINKS.find(d => d.id === state.selectedDrink) || DRINKS[0];
-      if (drink.premium && !state.premium) {
-        showToast("🔒 Bu bo'lim Premium uchun!");
-        return;
-      }
-      playBeep(680, 0.07);
-      state.logs.push({ drinkId: drink.id, amount: amount });
-      saveState();
-      showToast(${drink.icon} +${amount} ml ${drink.name} qo'shildi!);
-      render();
-    }
-
-    function addCustomDrink() {
-      const val = prompt("Necha ml ichdingiz?", "300");
-      const num = parseInt(val, 10);
-      if (!isNaN(num) && num > 0 && num <= 3000) addDrink(num);
-    }
-
-    function resetDrinks() {
-      if (confirm("Bugungi barcha ichimlik yozuvlarini tozalaysizmi?")) {
-        state.logs = [];
-        saveState();
-        showToast("🧹 Yozuvlar tozalandi");
-        render();
-      }
-    }
-
-    function checkBattery() {
-      playBeep(550, 0.08);
-      const levelEl = document.getElementById("batLevel");
-      const stateEl = document.getElementById("batState");
-      const fillEl = document.getElementById("batFill");
-
-      if ("getBattery" in navigator) {
-        navigator.getBattery().then(bat => {
-          const pct = Math.round(bat.level * 100);
-          levelEl.textContent = pct + "%";
-          fillEl.style.width = pct + "%";
-          fillEl.style.background = pct <= 20 ? "#ef4444" : pct <= 50 ? "#f59e0b" : "#22c55e";
-          stateEl.textContent = bat.charging ? "⚡ Hozir zaryad olmoqda" : "🔋 Batareyadan ishlamoqda";
-          showToast(🔋 Batareya: ${pct}%);
-        }).catch(() => {
-          stateEl.textContent = "Batareya ma'lumotini olib bo'lmadi";
-        });
-      } else {
-        levelEl.textContent = "N/A";
-        stateEl.textContent = "Chrome/Android brauzerida ochib ko'ring";
-      }
-    }
-
-    function render() {
-      const formCard = document.getElementById("setupFormCard");
-      const afterView = document.getElementById("afterSaveView");
-      formCard.style.display = state.isSetupDone ? "none" : "block";
-      afterView.style.display = state.isSetupDone ? "block" : "none";
-[30.12.2026 11:46] Aura_the: const p = state.profile;
-      document.getElementById("showWeight").textContent = p.weight ? p.weight + " kg" : "-- kg";
-      document.getElementById("showHeight").textContent = p.height ? p.height + " sm" : "-- sm";
-      document.getElementById("showHours").textContent = p.hours ? p.hours + " soat" : "-- soat";
-      document.getElementById("showGender").textContent = p.gender || "-";
-      document.getElementById("showPhone").textContent = p.phone || "-";
-      document.getElementById("activeGameName").textContent = state.selectedGame || "Block Blast";
-
-      if (p.weight && p.height) {
-        const h = parseFloat(p.height) / 100;
-        document.getElementById("showBmi").textContent = (parseFloat(p.weight) / (h * h)).toFixed(1);
-      } else {
-        document.getElementById("showBmi").textContent = "--";
-      }
-
-      const total = state.logs.reduce((s, i) => s + i.amount, 0);
-      const coffee = state.logs.filter(i => i.drinkId === "kofe").reduce((s, i) => s + i.amount, 0);
-      const energy = state.logs.filter(i => i.drinkId === "energiya").reduce((s, i) => s + i.amount, 0);
-
-      document.getElementById("totalMl").textContent = total;
-      document.getElementById("goalMl").textContent = state.goal;
-      document.getElementById("coffeeMl").textContent = coffee + " ml";
-      document.getElementById("energyMl").textContent = energy + " ml";
-
-      const badge = document.getElementById("statusBadge");
-      const goldHome = document.getElementById("goldCardHome");
-      const goldSettings = document.getElementById("goldCardSettings");
-      const banner = document.getElementById("premiumBanner");
-
-      if (state.premium) {
-        badge.className = "badge-premium";
-        badge.textContent = "👑 GOLD VIP";
-        goldHome.style.display = "block";
-        goldSettings.style.display = "block";
-        banner.style.display = "none";
-      } else {
-        badge.className = "badge-free";
-        badge.textContent = "💎 VIP";
-        goldHome.style.display = "none";
-        goldSettings.style.display = "none";
-        banner.style.display = "block";
-      }
-
-      renderDrinks();
-    }
-
-    initBlockBlast();
-    render();
-  </script>
+function render(){
+  const a=document.getElementById('app');
+  if(tab==='diag') a.innerHTML=viewDiag();
+  else if(tab==='market') a.innerHTML=viewMarket();
+  else if(tab==='games') a.innerHTML=viewGames();
+  else a.innerHTML=viewRps();
+}
+render();initTouchPad();
+</script>
 </body>
 </html>
