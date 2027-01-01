@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Telefon Diagnostika Pro 2027</title>
+  <title>English Quiz Pro - Neon</title>
   <style>
     :root {
-      --bg-grad-1: #090d16;
-      --bg-grad-2: #121c33;
-      --glass-bg: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.18);
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --accent: #38bdf8;
-      --neon-color-1: #00f5ff;
-      --neon-color-2: #ff00e6;
-      --neon-color-3: #39ff14;
+      --bg-1: #060114;
+      --bg-2: #12002b;
+      --neon-cyan: #00f5ff;
+      --neon-pink: #ff00e6;
+      --neon-green: #39ff14;
+      --neon-red: #ff2a5f;
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(0, 245, 255, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
 
     * {
@@ -23,507 +23,614 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
     }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top left, var(--bg-grad-2), var(--bg-grad-1) 70%);
-      color: var(--text-main);
-      padding: 16px 16px 90px;
+      background: radial-gradient(circle at top left, var(--bg-2), var(--bg-1) 70%);
+      color: var(--text);
+      padding: 16px;
       overflow-x: hidden;
-      transition: background 0.5s ease;
     }
 
-    /* Neon rejimi yoqilganda */
-    body.neon-active {
-      animation: neonBg 6s infinite alternate linear;
+    body.neon-on {
+      animation: bgPulse 8s infinite alternate linear;
     }
 
-    @keyframes neonBg {
-      0% { background: radial-gradient(circle at 20% 20%, #1a0033, #050014 70%); }
-      50% { background: radial-gradient(circle at 80% 30%, #002b36, #040b14 70%); }
-      100% { background: radial-gradient(circle at 50% 80%, #2b0024, #070010 70%); }
+    @keyframes bgPulse {
+      0% { background: radial-gradient(circle at 20% 15%, #1e003d, #050014 75%); }
+      50% { background: radial-gradient(circle at 80% 35%, #002b38, #030a14 75%); }
+      100% { background: radial-gradient(circle at 50% 85%, #2b0026, #070010 75%); }
     }
 
-    /* Shaffof fon sharlari */
     .orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(70px);
+      filter: blur(80px);
       z-index: -1;
-      opacity: 0.45;
+      opacity: 0.4;
       pointer-events: none;
-      transition: all 0.6s ease;
     }
-    .orb-1 { width: 220px; height: 220px; background: #0ea5e9; top: -60px; left: -60px; }
-    .orb-2 { width: 240px; height: 240px; background: #8b5cf6; bottom: 10%; right: -80px; }
+    .orb-1 { width: 240px; height: 240px; background: var(--neon-cyan); top: -70px; left: -70px; }
+    .orb-2 { width: 260px; height: 260px; background: var(--neon-pink); bottom: -80px; right: -80px; }
 
-    body.neon-active .orb-1 {
-      background: var(--neon-color-1);
-      opacity: 0.75;
-      animation: floatOrb 3s infinite alternate ease-in-out;
-    }
-    body.neon-active .orb-2 {
-      background: var(--neon-color-2);
-      opacity: 0.75;
-      animation: floatOrb 3.5s infinite alternate-reverse ease-in-out;
-    }
+    body.neon-on .orb-1 { opacity: 0.7; animation: float 4s infinite alternate ease-in-out; }
+    body.neon-on .orb-2 { opacity: 0.7; animation: float 5s infinite alternate-reverse ease-in-out; }
 
-    @keyframes floatOrb {
+    @keyframes float {
       from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(25px, 35px) scale(1.25); }
+      to { transform: translate(30px, 40px) scale(1.2); }
     }
 
-    /* Shaffof kartochka (Glassmorphism) */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
     .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-      transition: all 0.35s ease;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
     }
 
-    body.neon-active .glass {
-      border-color: var(--neon-color-1);
-      box-shadow: 0 0 18px rgba(0, 245, 255, 0.35), inset 0 0 12px rgba(255, 0, 230, 0.2);
-      animation: neonBorder 4s infinite alternate;
+    body.neon-on .glass {
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.25), inset 0 0 12px rgba(255, 0, 230, 0.12);
     }
 
-    @keyframes neonBorder {
-      0% { border-color: #00f5ff; box-shadow: 0 0 16px rgba(0, 245, 255, 0.4); }
-      50% { border-color: #ff00e6; box-shadow: 0 0 20px rgba(255, 0, 230, 0.45); }
-      100% { border-color: #39ff14; box-shadow: 0 0 18px rgba(57, 255, 20, 0.4); }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.3s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Header */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding: 4px 2px;
-    }
-
-    .title {
-      font-size: 1.25rem;
+    h1, h2 {
+      text-align: center;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.5px;
     }
 
-    body.neon-active .title {
-      color: #fff;
-      text-shadow: 0 0 10px var(--neon-color-1), 0 0 20px var(--neon-color-2);
+    body.neon-on h1, body.neon-on h2 {
+      text-shadow: 0 0 12px var(--neon-cyan), 0 0 24px rgba(255, 0, 230, 0.5);
     }
 
     .subtitle {
-      font-size: 0.78rem;
-      color: var(--text-sub);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 6px 0 16px;
     }
 
-    /* Bitta katta Neon Svet tugmasi */
-    .neon-btn {
+    input[type="text"] {
       width: 100%;
-      padding: 15px 18px;
-      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(139, 92, 246, 0.35));
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.4);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.25), rgba(255, 0, 230, 0.25));
       color: #fff;
       font-size: 1rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      backdrop-filter: blur(12px);
-      transition: transform 0.15s ease, box-shadow 0.3s ease;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
     }
 
-    .neon-btn:active {
-      transform: scale(0.96);
-    }
+    .btn:active { transform: scale(0.96); }
 
-    body.neon-active .neon-btn {
-      background: linear-gradient(90deg, #00f5ff, #ff00e6, #39ff14);
-      background-size: 200% 200%;
+    body.neon-on .btn-primary {
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
       color: #050505;
       border: none;
-      box-shadow: 0 0 22px #00f5ff, 0 0 40px #ff00e6;
-      animation: gradientMove 2.5s ease infinite;
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.5);
     }
 
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Harorat bo'limi */
-    .card-header {
+    .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .badge {
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.2);
-      color: #38bdf8;
-    }
-
-    .temp-display {
-      font-size: 2.3rem;
-      font-weight: 800;
-      margin: 6px 0;
-    }
-
-    .temp-status {
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: #38bdf8;
-      margin-top: 6px;
-    }
-
-    /* Sensor tugmalari va natijalari */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .mini-box {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .mini-label {
-      font-size: 0.75rem;
-      color: var(--text-sub);
-      margin-bottom: 4px;
-    }
-
-    .mini-value {
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .action-btn {
-      width: 100%;
-      padding: 12px;
-      margin-top: 10px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    .icon-btn {
       background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
       color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .action-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Touch test maydoni */
-    #touchPad {
-      width: 100%;
-      height: 150px;
-      border-radius: 16px;
-      border: 1px dashed rgba(255, 255, 255, 0.35);
-      background: rgba(0, 0, 0, 0.28);
-      position: relative;
-      overflow: hidden;
-      margin-top: 10px;
-      touch-action: none;
+    .level-btn {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      color: var(--text-sub);
-      font-size: 0.85rem;
-    }
-
-    .touch-dot {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #00f5ff;
-      box-shadow: 0 0 18px #00f5ff;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      animation: fadeOut 0.8s forwards;
-    }
-
-    @keyframes fadeOut {
-      from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      to { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
-    }
-
-    /* Yangi yil tabrik oynasi (Modal) */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 999;
-      transition: opacity 0.35s ease;
-    }
-
-    .modal-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .modal-card {
       width: 100%;
-      max-width: 340px;
-      text-align: center;
+      padding: 18px;
+      margin-bottom: 12px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .level-btn.easy { border-color: var(--neon-green); box-shadow: 0 0 12px rgba(57, 255, 20, 0.25); }
+    .level-btn.hard { border-color: var(--neon-cyan); box-shadow: 0 0 12px rgba(0, 245, 255, 0.25); }
+    .level-btn.impossible { border-color: var(--neon-pink); box-shadow: 0 0 12px rgba(255, 0, 230, 0.25); }
+    .level-btn.nightmare { border-color: var(--neon-red); box-shadow: 0 0 14px rgba(255, 42, 95, 0.35); }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Quiz styles */
+    .progress-bar {
+      width: 100%;
+      height: 8px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 26px;
-      padding: 26px 20px;
-      box-shadow: 0 0 35px rgba(56, 189, 248, 0.35);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0 16px;
     }
 
-    .modal-emoji { font-size: 3rem; margin-bottom: 8px; }
-    .modal-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; }
-    .modal-text { font-size: 0.9rem; color: #e2e8f0; margin-bottom: 18px; line-height: 1.4; }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      min-height: 54px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .option-btn.correct {
+      background: rgba(57, 255, 20, 0.25);
+      border-color: var(--neon-green);
+      box-shadow: 0 0 14px rgba(57, 255, 20, 0.4);
+    }
+
+    .option-btn.wrong {
+      background: rgba(255, 42, 95, 0.25);
+      border-color: var(--neon-red);
+      box-shadow: 0 0 14px rgba(255, 42, 95, 0.4);
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .score-big {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+      margin: 10px 0;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 18px var(--neon-cyan);
+    }
   </style>
 </head>
-<body>
+<body class="neon-on">
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
 
-  <!-- Kirishdagi Yangi Yil tabrigi -->
-  <div class="modal-overlay" id="welcomeModal">
-    <div class="modal-card">
-      <div class="modal-emoji">🎄✨</div>
-      <div class="modal-title">Yangi 2027-yil bilan!</div>
-      <div class="modal-text">
-        Telefon diagnostika va sensor tekshiruv ilovasiga xush kelibsiz. Yangi yilda ishlaringizga omad!
-      </div>
-      <button class="neon-btn" style="margin-bottom:0;" onclick="closeWelcome()">
-        Kirish
-      </button>
-    </div>
-  </div>
-
-  <header>
-    <div>
-      <div class="title">Diagnostika Pro</div>
-      <div class="subtitle">Sensor va Harorat Nazorati</div>
-    </div>
-    <div class="badge" id="batteryBadge">--%</div>
-  </header>
-
-  <!-- Bitta tugma bilan Neon Svet -->
-  <button class="neon-btn" id="neonToggleBtn" onclick="toggleNeon()">
-    ⚡ Neon Svetni Yoqish
-  </button>
-
-  <!-- Harorat Diagnostikasi (Tuzatilgan mantiq) -->
-  <div class="glass">
-    <div class="card-header">
-      <div class="card-title">🌡️ Harorat Holati</div>
-      <div class="badge" id="tempBadge">Normal</div>
-    </div>
-    <div class="temp-display" id="tempValue">31°C</div>
-    <div class="temp-status" id="tempStatus">Holat: Yaxshi, telefon salqin.</div>
-    <label class="subtitle" for="tempSlider">
-      Tekshirish / qo‘lda o‘zgartirish (simulyatsiya):
-    </label>
-    <input type="range" id="tempSlider" min="15" max="55" value="31" oninput="updateTemp(this.value)" />
-  </div>
-
-  <!-- Sensorlar Diagnostikasi -->
-  <div class="glass">
-    <div class="card-header">
-      <div class="card-title">📡 Sensorlar Testi</div>
-      <div class="badge" id="sensorBadge">Tayyor</div>
-    </div>
-    <div class="grid-2">
-      <div class="mini-box">
-        <div class="mini-label">Akselerometr (X / Y)</div>
-        <div class="mini-value" id="accelVal">0.0 / 0.0</div>
-      </div>
-      <div class="mini-box">
-        <div class="mini-label">Giroskop (Z)</div>
-        <div class="mini-value" id="gyroVal">0.0°</div>
+  <div class="container">
+    <!-- 1. First Login: Name & Surname -->
+    <div id="loginScreen" class="screen active">
+      <div class="glass" style="margin-top: 60px;">
+        <h1>Welcome! ⚡</h1>
+        <p class="subtitle">Please enter your first name and last name to start</p>
+        <input type="text" id="firstNameInput" placeholder="First Name (Ism)" />
+        <input type="text" id="lastNameInput" placeholder="Last Name (Familiya)" />
+        <button class="btn btn-primary" onclick="saveProfile()">Start Quiz</button>
       </div>
     </div>
-    <button class="action-btn" onclick="startSensors()">Sensorlarni Yoqish</button>
-    <button class="action-btn" onclick="testVibration()">Vibratsiyani Tekshirish</button>
-  </div>
 
-  <!-- Ekran Sensori (Touch) -->
-  <div class="glass">
-    <div class="card-header">
-      <div class="card-title">👆 Ekran Sensori (Touch)</div>
-      <div class="badge" id="touchCount">0 ta</div>
+    <!-- 2. Main Menu: Which one do you choose? -->
+    <div id="menuScreen" class="screen">
+      <div class="header">
+        <div>
+          <div style="font-size: 0.8rem; color: var(--muted);">Player</div>
+          <div id="playerNameDisplay" style="font-weight: 800;">Guest</div>
+        </div>
+        <button class="icon-btn" onclick="openSettings()">⚙️ Settings</button>
+      </div>
+
+      <div class="glass">
+        <h2>Which one do you choose?</h2>
+        <p class="subtitle">Each quiz has 30 questions</p>
+
+        <button class="level-btn easy" onclick="startQuiz('easy')">
+          <span>🟢 Easy</span>
+          <span class="badge">30 Qs</span>
+        </button>
+
+        <button class="level-btn hard" onclick="startQuiz('hard')">
+          <span>🔵 Hard</span>
+          <span class="badge">30 Qs</span>
+        </button>
+
+        <button class="level-btn impossible" onclick="startQuiz('impossible')">
+          <span>🟣 Impossible</span>
+          <span class="badge">30 Qs</span>
+        </button>
+
+        <button class="level-btn nightmare" onclick="startQuiz('nightmare')">
+          <span>🔴 Nightmare (Extreme)</span>
+          <span class="badge">30 Qs</span>
+        </button>
+      </div>
     </div>
-    <div id="touchPad">Barmog‘ingiz bilan chizing / bosing</div>
+
+    <!-- 3. Quiz Screen -->
+    <div id="quizScreen" class="screen">
+      <div class="header">
+        <button class="icon-btn" onclick="goHome()">← Menu</button>
+        <div id="quizLevelTitle" class="badge">EASY</div>
+        <div id="quizCounter" style="font-weight: 700;">1 / 30</div>
+      </div>
+
+      <div class="glass">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="question-text" id="questionText">Question goes here...</div>
+        <div id="optionsContainer"></div>
+        <button class="btn btn-primary" id="nextBtn" style="display:none; margin-top: 10px;" onclick="nextQuestion()">Next Question →</button>
+      </div>
+    </div>
+
+    <!-- 4. Result Screen -->
+    <div id="resultScreen" class="screen">
+      <div class="glass" style="margin-top: 40px; text-align:center;">
+        <h2>Quiz Completed! 🎉</h2>
+        <p class="subtitle" id="resultPlayerName"></p>
+        <div class="score-big" id="scoreText">0 / 30</div>
+        <p id="resultMessage" style="margin-bottom: 20px; font-weight: 600;"></p>
+        <button class="btn btn-primary" onclick="goHome()">Back to Menu</button>
+      </div>
+    </div>
+
+    <!-- 5. Settings Screen -->
+    <div id="settingsScreen" class="screen">
+      <div class="header">
+        <button class="icon-btn" onclick="goHome()">← Back</button>
+        <div style="font-weight: 800;">Settings</div>
+        <div style="width:60px;"></div>
+      </div>
+
+      <div class="glass">
+        <div class="setting-row">
+          <span>Neon Background</span>
+          <input type="checkbox" id="neonToggle" checked onchange="toggleNeon(this.checked)" style="transform: scale(1.4);" />
+        </div>
+        <div class="setting-row">
+          <span>Vibration Feedback</span>
+          <input type="checkbox" id="vibToggle" checked style="transform: scale(1.4);" />
+        </div>
+        <div style="margin-top: 16px;">
+          <p class="subtitle" style="text-align:left; margin-bottom:8px;">Change Name / Surname:</p>
+          <input type="text" id="editFirst" placeholder="First Name" />
+          <input type="text" id="editLast" placeholder="Last Name" />
+          <button class="btn btn-primary" onclick="updateProfile()">Save Changes</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    // Yangi yil oynasini yopish
-    function closeWelcome() {
-      document.getElementById('welcomeModal').classList.add('hidden');
+    // 120 Questions (30 Easy, 30 Hard, 30 Impossible, 30 Nightmare)
+    const quizData = {
+      easy: [
+        { q: "What is the opposite of 'hot'?", o: ["Cold", "Big", "Fast", "Tall"], a: 0 },
+        { q: "Choose the correct spelling:", o: ["Aple", "Apple", "Appel", "Aplle"], a: 1 },
+        { q: "She ___ a student.", o: ["am", "is", "are", "be"], a: 1 },
+        { q: "What color is the sky on a clear day?", o: ["Green", "Blue", "Red", "Yellow"], a: 1 },
+        { q: "How many days are in a week?", o: ["5", "6", "7", "8"], a: 2 },
+        { q: "Past tense of 'go' is:", o: ["goed", "gone", "went", "going"], a: 2 },
+        { q: "I have two ___.", o: ["cat", "cats", "cates", "catz"], a: 1 },
+        { q: "Opposite of 'happy' is:", o: ["Glad", "Sad", "Kind", "Nice"], a: 1 },
+        { q: "We ___ to school every day.", o: ["walk", "walks", "walked", "walking"], a: 0 },
+        { q: "What is the plural of 'child'?", o: ["childs", "childes", "children", "childrens"], a: 2 },
+        { q: "Which one is a fruit?", o: ["Carrot", "Banana", "Potato", "Onion"], a: 1 },
+        { q: "He ___ football now.", o: ["play", "plays", "is playing", "played"], a: 2 },
+        { q: "Opposite of 'big' is:", o: ["Large", "Huge", "Small", "Wide"], a: 2 },
+        { q: "You drink ___ when you are thirsty.", o: ["bread", "water", "cheese", "apple"], a: 1 },
+        { q: "Choose the correct article: ___ orange", o: ["a", "an", "the", "no"], a: 1 },
+        { q: "My father's brother is my ___.", o: ["aunt", "cousin", "uncle", "grandfather"], a: 2 },
+        { q: "Past tense of 'eat' is:", o: ["eated", "ate", "eaten", "eating"], a: 1 },
+        { q: "There ___ five books on the desk.", o: ["is", "am", "are", "be"], a: 2 },
+        { q: "Which month comes after March?", o: ["February", "April", "May", "June"], a: 1 },
+        { q: "Opposite of 'fast' is:", o: ["Quick", "Slow", "High", "Low"], a: 1 },
+        { q: "She ___ like coffee.", o: ["don't", "doesn't", "isn't", "aren't"], a: 1 },
+        { q: "What do you use to write?", o: ["Fork", "Pen", "Cup", "Shoe"], a: 1 },
+        { q: "The dog is ___ the table.", o: ["under", "between", "am", "is"], a: 0 },
+        { q: "Opposite of 'open' is:", o: ["Start", "Close", "Begin", "Push"], a: 1 },
+        { q: "We sleep at ___.", o: ["morning", "afternoon", "night", "noon"], a: 2 },
+        { q: "Which animal says 'meow'?", o: ["Dog", "Cow", "Cat", "Bird"], a: 2 },
+        { q: "I ___ from Uzbekistan.", o: ["is", "are", "am", "be"], a: 2 },
+        { q: "Opposite of 'young' is:", o: ["New", "Old", "Short", "Thin"], a: 1 },
+        { q: "Plural of 'box' is:", o: ["boxs", "boxes", "boxies", "box"], a: 1 },
+        { q: "Thank ___ very much!", o: ["me", "you", "he", "she"], a: 1 }
+      ],
+      hard: [
+        { q: "If I ___ enough money, I would buy a car.", o: ["have", "had", "will have", "has"], a: 1 },
+        { q: "She has lived here ___ 2018.", o: ["for", "since", "from", "ago"], a: 1 },
+        { q: "The book ___ by millions of people.", o: ["reads", "was read", "readed", "is reading"], a: 1 },
+        { q: "He apologized ___ being late.", o: ["to", "for", "of", "at"], a: 1 },
+        { q: "I look forward to ___ you soon.", o: ["see", "seeing", "saw", "seen"], a: 1 },
+        { q: "Which word is a synonym for 'huge'?", o: ["Tiny", "Enormous", "Weak", "Narrow"], a: 1 },
+        { q: "Neither John ___ his brother was present.", o: ["or", "nor", "and", "but"], a: 1 },
+        { q: "By the time we arrived, the train ___.", o: ["left", "has left", "had left", "leaves"], a: 2 },
+        { q: "She is interested ___ learning Japanese.", o: ["on", "at", "in", "for"], a: 2 },
+        { q: "I wish I ___ play the piano.", o: ["can", "could", "will", "shall"], a: 1 },
+        { q: "This is the ___ movie I have ever seen.", o: ["good", "better", "best", "most good"], a: 2 },
+        { q: "He denied ___ the window.", o: ["break", "to break", "breaking", "broke"], a: 2 },
+        { q: "You ___ wear a seatbelt in a car.", o: ["must", "might", "could", "need"], a: 0 },
+        { q: "The opposite of 'generous' is:", o: ["Kind", "Stingy", "Brave", "Polite"], a: 1 },
+        { q: "She asked me where I ___.", o: ["live", "lived", "am living", "will live"], a: 1 },
+        { q: "I'm used to ___ up early.", o: ["wake", "waking", "woke", "waken"], a: 1 },
+        { q: "Unless you study, you ___ fail.", o: ["would", "will", "did", "have"], a: 1 },
+        { q: "A synonym for 'brief' is:", o: ["Long", "Short", "Heavy", "Slow"], a: 1 },
+        { q: "He works hard ___ succeed.", o: ["in order to", "because", "although", "despite"], a: 0 },
+        { q: "Despite ___ tired, she finished the work.", o: ["of being", "being", "she was", "to be"], a: 1 },
+        { q: "It is high time we ___ home.", o: ["go", "went", "gone", "going"], a: 1 },
+        { q: "Choose the correct spelling:", o: ["Definately", "Definitely", "Definetly", "Definatly"], a: 1 },
+        { q: "He succeeded ___ passing the exam.", o: ["in", "on", "at", "to"], a: 0 },
+        { q: "The meeting was put ___ until Monday.", o: ["up", "off", "in", "at"], a: 1 },
+        { q: "She is capable ___ doing great things.", o: ["to", "of", "for", "with"], a: 1 },
+        { q: "I'd rather you ___ smoke here.", o: ["don't", "didn't", "not", "won't"], a: 1 },
+        { q: "Hardly ___ entered the room when it rained.", o: ["I had", "had I", "I have", "did I"], a: 1 },
+        { q: "He was accused ___ stealing the money.", o: ["for", "of", "with", "about"], a: 1 },
+        { q: "A person who repairs cars is a:", o: ["plumber", "mechanic", "carpenter", "surgeon"], a: 1 },
+        { q: "We ran ___ of milk this morning.", o: ["away", "out", "over", "into"], a: 1 }
+      ],
+      impossible: [
+        { q: "What does 'ubiquitous' mean?", o: ["Rare", "Found everywhere", "Dangerous", "Invisible"], a: 1 },
+        { q: "Choose the synonym of 'ephemeral':", o: ["Eternal", "Short-lived", "Massive", "Silent"], a: 1 },
+        { q: "No sooner had he left ___ the phone rang.", o: ["when", "than", "then", "while"], a: 1 },
+        { q: "The word 'pragmatic' means:", o: ["Idealistic", "Practical", "Emotional", "Lazy"], a: 1 },
+        { q: "Which word means 'to make worse'?", o: ["Alleviate", "Exacerbate", "Mitigate", "Pacify"], a: 1 },
+        { q: "Had I known the truth, I ___ acted differently.", o: ["will have", "would have", "had", "would"], a: 1 },
+        { q: "'Candid' is closest in meaning to:", o: ["Secretive", "Frank / honest", "Cruel", "Shy"], a: 1 },
+        { q: "Select the correctly spelled word:", o: ["Accomodate", "Accommodate", "Acommodate", "Accomodatte"], a: 1 },
+        { q: "What does 'benevolent' mean?", o: ["Evil", "Well-meaning and kindly", "Arrogant", "Careless"], a: 1 },
+        { q: "He gave a ___ argument that convinced everyone.", o: ["cogent", "feeble", "vague", "trivial"], a: 0 },
+        { q: "What is a synonym for 'mitigate'?", o: ["Worsen", "Lessen / reduce", "Ignore", "Create"], a: 1 },
+        { q: "She is ___ to making careless mistakes.", o: ["prone", "averse", "immune", "deaf"], a: 0 },
+        { q: "The word 'ambiguous' means:", o: ["Crystal clear", "Open to more than one interpretation", "Loud", "Fixed"], a: 1 },
+        { q: "Little ___ he know what awaited him.", o: ["does", "did", "was", "had"], a: 1 },
+        { q: "A 'lucid' explanation is:", o: ["Confusing", "Clear and easy to understand", "Boring", "Wrong"], a: 1 },
+        { q: "Choose the antonym of 'scarce':", o: ["Rare", "Abundant", "Tiny", "Weak"], a: 1 },
+        { q: "'Meticulous' describes someone who is:", o: ["Careless", "Showing great attention to detail", "Fast", "Rude"], a: 1 },
+        { q: "Not only ___ late, but he also forgot his notes.", o: ["he was", "was he", "is he", "he is"], a: 1 },
+        { q: "What does 'resilient' mean?", o: ["Fragile", "Able to recover quickly", "Stubborn", "Angry"], a: 1 },
+        { q: "'Skeptical' is closest to:", o: ["Trusting", "Doubtful", "Certain", "Joyful"], a: 1 },
+        { q: "The treaty was ___ after years of conflict.", o: ["ratified", "obliterated", "evaded", "abducted"], a: 0 },
+        { q: "What does 'eloquent' mean?", o: ["Silent", "Fluent and persuasive", "Clumsy", "Harsh"], a: 1 },
+        { q: "A synonym for 'obsolete' is:", o: ["Modern", "Outdated", "Useful", "Bright"], a: 1 },
+        { q: "Her ___ attitude made her unpopular.", o: ["humble", "aloof", "warm", "polite"], a: 1 },
+        { q: "Choose the correct spelling:", o: ["Embarass", "Embarrass", "Embarras", "Embaras"], a: 1 },
+        { q: "To 'vindicate' means to:", o: ["Blame", "Clear of blame or suspicion", "Punish", "Hide"], a: 1 },
+        { q: "He made a ___ remark that offended the guests.", o: ["tactful", "tactless", "polite", "wise"], a: 1 },
+        { q: "'Incessant' means:", o: ["Stopping often", "Continuing without pause", "Quiet", "Rare"], a: 1 },
+        { q: "The CEO's speech was full of ___ promises.", o: ["tangible", "hollow", "solid", "true"], a: 1 },
+        { q: "I regret ___ you that your request was denied.", o: ["informing", "to inform", "inform", "informed"], a: 1 }
+      ],
+      nightmare: [
+        { q: "What does 'sesquipedalian' describe?", o: ["Short words", "Long, polysyllabic words", "Musical rhythm", "Silent speech"], a: 1 },
+        { q: "'Perspicacious' is closest in meaning to:", o: ["Ignorant", "Having a ready insight / shrewd", "Lazy", "Timid"], a: 1 },
+        { q: "Choose the meaning of 'obfuscate':", o: ["Clarify", "Render obscure or unclear", "Destroy", "Celebrate"], a: 1 },
+        { q: "What is an 'anachronism'?", o: ["A synonym", "Something placed in the wrong time period", "A poem", "A disease"], a: 1 },
+        { q: "The word 'recalcitrant' means:", o: ["Obedient", "Obstinately uncooperative", "Generous", "Fearful"], a: 1 },
+        { q: "What does 'sycophant' mean?", o: ["A critic", "A self-seeking flatterer", "A leader", "A poet"], a: 1 },
+        { q: "'Equanimity' refers to:", o: ["Panic", "Mental calmness and composure", "Anger", "Greed"], a: 1 },
+        { q: "Which word means 'speaking in a roundabout way'?", o: ["Brevity", "Circumlocution", "Hyperbole", "Oxymoron"], a: 1 },
+        { q: "'Lugubrious' means:", o: ["Cheerful", "Looking or sounding sad and dismal", "Energetic", "Bitter"], a: 1 },
+        { q: "What does 'pernicious' mean?", o: ["Harmless", "Having a harmful effect subtly", "Delicious", "Ancient"], a: 1 },
+        { q: "Choose the meaning of 'quixotic':", o: ["Realistic", "Exceedingly idealistic and unrealistic", "Angry", "Strict"], a: 1 },
+        { q: "'Inimical' is closest in meaning to:", o: ["Friendly", "Tending to obstruct or harm / hostile", "Helpful", "Calm"], a: 1 },
+        { q: "What does 'proclivity' mean?", o: ["Aversion", "A natural inclination or tendency", "Fear", "Doubt"], a: 1 },
+        { q: "'Fastidious' means:", o: ["Sloppy", "Very attentive to accuracy and detail", "Rude", "Bold"], a: 1 },
+        { q: "The word 'esoteric' refers to something:", o: ["Common", "Understood by only a small group", "Simple", "Loud"], a: 1 },
+        { q: "What does 'pulchritudinous' mean?", o: ["Ugly", "Physically beautiful", "Weak", "Tired"], a: 1 },
+        { q: "'Iconoclast' means:", o: ["A follower", "A person who attacks cherished beliefs", "A painter", "A ruler"], a: 1 },
+        { q: "What is the meaning of 'enervate'?", o: ["Energize", "Cause to feel drained of energy", "Strengthen", "Inspire"], a: 1 },
+        { q: "'Garrulous' describes someone who is:", o: ["Quiet", "Excessively talkative", "Brave", "Shy"], a: 1 },
+        { q: "What does 'vacillate' mean?", o: ["Decide firmly", "Waver between different opinions", "Run fast", "Forget"], a: 1 },
+        { q: "'Sanguine' means:", o: ["Pessimistic", "Optimistic, especially in a tough situation", "Cruel", "Silent"], a: 1 },
+        { q: "Choose the meaning of 'truculent':", o: ["Gentle", "Eager or quick to argue or fight", "Shy", "Wise"], a: 1 },
+        { q: "What does 'mendacious' mean?", o: ["Honest", "Not telling the truth / lying", "Kind", "Rich"], a: 1 },
+        { q: "'Phlegmatic' refers to a person who is:", o: ["Excitable", "Unemotional and calm", "Furious", "Anxious"], a: 1 },
+        { q: "What does 'parsimonious' mean?", o: ["Generous", "Unwilling to spend money / stingy", "Brave", "Loyal"], a: 1 },
+        { q: "'Abstruse' means:", o: ["Easy", "Difficult to understand / obscure", "Bright", "Shallow"], a: 1 },
+        { q: "What is the meaning of 'venerate'?", o: ["Mock", "Regard with great respect", "Destroy", "Ignore"], a: 1 },
+        { q: "'Bellicose' means:", o: ["Peaceful", "Demonstrating aggression and willingness to fight", "Calm", "Polite"], a: 1 },
+        { q: "What does 'recondite' mean?", o: ["Well-known", "Little known / abstruse", "Simple", "Loud"], a: 1 },
+        { q: "'Intransigent' means:", o: ["Flexible", "Unwilling to change one's views", "Timid", "Kind"], a: 1 }
+      ]
+    };
+
+    let currentLevel = 'easy';
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
     }
 
-    // Neon svet tugmasi
-    function toggleNeon() {
-      const active = document.body.classList.toggle('neon-active');
-      const btn = document.getElementById('neonToggleBtn');
-      btn.textContent = active ? '✨ Neon Svetni O‘chirish' : '⚡ Neon Svetni Yoqish';
-      if (navigator.vibrate) navigator.vibrate(40);
-    }
-
-    // Tuzatilgan harorat diagnostikasi
-    function updateTemp(val) {
-      const temp = Number(val);
-      const valueEl = document.getElementById('tempValue');
-      const statusEl = document.getElementById('tempStatus');
-      const badgeEl = document.getElementById('tempBadge');
-
-      valueEl.textContent = temp + '°C';
-
-      if (temp < 25) {
-        badgeEl.textContent = 'Sovuq';
-        badgeEl.style.background = 'rgba(56, 189, 248, 0.25)';
-        badgeEl.style.color = '#38bdf8';
-        statusEl.textContent = 'Holat: Juda salqin, normal.';
-      } else if (temp <= 36) {
-        badgeEl.textContent = 'Normal';
-        badgeEl.style.background = 'rgba(34, 197, 94, 0.25)';
-        badgeEl.style.color = '#4ade80';
-        statusEl.textContent = 'Holat: Yaxshi, telefon salqin.';
-      } else if (temp <= 40) {
-        badgeEl.textContent = 'Iliq';
-        badgeEl.style.background = 'rgba(250, 204, 21, 0.25)';
-        badgeEl.style.color = '#facc15';
-        statusEl.textContent = 'Holat: Biroz ilimoqda, o‘yin yoki quvvatlashni kamaytiring.';
-      } else if (temp <= 45) {
-        badgeEl.textContent = 'Qizigan';
-        badgeEl.style.background = 'rgba(249, 115, 22, 0.25)';
-        badgeEl.style.color = '#fb923c';
-        statusEl.textContent = 'Diqqat: Telefon qizib ketgan! Dam bering.';
-      } else {
-        badgeEl.textContent = 'Xavfli';
-        badgeEl.style.background = 'rgba(239, 68, 68, 0.3)';
-        badgeEl.style.color = '#f87171';
-        statusEl.textContent = 'XAVF: Juda qizib ketgan! Darhol o‘chirib sovuting.';
+    function vibrate(ms) {
+      if (document.getElementById('vibToggle').checked && navigator.vibrate) {
+        navigator.vibrate(ms);
       }
     }
 
-    // Akselerometr va Giroskop
-    function startSensors() {
-      const badge = document.getElementById('sensorBadge');
-      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-        DeviceMotionEvent.requestPermission().then(res => {
-          if (res === 'granted') bindSensors();
-        }).catch(() => { badge.textContent = 'Ruxsat yo‘q'; });
-      } else {
-        bindSensors();
+    function saveProfile() {
+      const f = document.getElementById('firstNameInput').value.trim();
+      const l = document.getElementById('lastNameInput').value.trim();
+      if (!f || !l) {
+        alert("Please enter both your first name and last name!");
+        return;
       }
-      badge.textContent = 'Faol';
+      localStorage.setItem('eq_first', f);
+      localStorage.setItem('eq_last', l);
+      document.getElementById('playerNameDisplay').textContent = `${f} ${l}`;
+      vibrate(40);
+      showScreen('menuScreen');
     }
 
-    function bindSensors() {
-      window.addEventListener('devicemotion', (e) => {
-        const a = e.accelerationIncludingGravity;
-        if (a) {
-          document.getElementById('accelVal').textContent =
-            `${(a.x || 0).toFixed(1)} / ${(a.y || 0).toFixed(1)}`;
-        }
+    function openSettings() {
+      document.getElementById('editFirst').value = localStorage.getItem('eq_first') || '';
+      document.getElementById('editLast').value = localStorage.getItem('eq_last') || '';
+      showScreen('settingsScreen');
+    }
+
+    function updateProfile() {
+      const f = document.getElementById('editFirst').value.trim();
+      const l = document.getElementById('editLast').value.trim();
+      if (f && l) {
+        localStorage.setItem('eq_first', f);
+        localStorage.setItem('eq_last', l);
+        document.getElementById('playerNameDisplay').textContent = `${f} ${l}`;
+      }
+      vibrate(40);
+      showScreen('menuScreen');
+    }
+
+    function toggleNeon(on) {
+      document.body.classList.toggle('neon-on', on);
+      vibrate(30);
+    }
+
+    function goHome() {
+      showScreen('menuScreen');
+    }
+
+    function startQuiz(level) {
+      currentLevel = level;
+      currentIndex = 0;
+      score = 0;
+      document.getElementById('quizLevelTitle').textContent = level.toUpperCase();
+      vibrate(30);
+      showScreen('quizScreen');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const list = quizData[currentLevel];
+      const item = list[currentIndex];
+      document.getElementById('quizCounter').textContent = `${currentIndex + 1} / ${list.length}`;
+      document.getElementById('progressFill').style.width = `${((currentIndex) / list.length) * 100}%`;
+      document.getElementById('questionText').textContent = item.q;
+      document.getElementById('nextBtn').style.display = 'none';
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      item.o.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(btn, idx, item.a);
+        container.appendChild(btn);
       });
-      window.addEventListener('deviceorientation', (e) => {
-        if (e.alpha !== null) {
-          document.getElementById('gyroVal').textContent = `${e.alpha.toFixed(0)}°`;
-        }
-      });
     }
 
-    // Vibratsiya testi
-    function testVibration() {
-      if (navigator.vibrate) {
-        navigator.vibrate([120, 60, 120]);
+    function selectAnswer(btn, idx, correctIdx) {
+      if (answered) return;
+      answered = true;
+      const buttons = document.querySelectorAll('.option-btn');
+      if (idx === correctIdx) {
+        btn.classList.add('correct');
+        score++;
+        vibrate(40);
       } else {
-        alert('Bu qurilmada vibratsiya qo‘llab-quvvatlanmaydi.');
+        btn.classList.add('wrong');
+        buttons[correctIdx].classList.add('correct');
+        vibrate([80, 40, 80]);
+      }
+      document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+      const list = quizData[currentLevel];
+      currentIndex++;
+      if (currentIndex < list.length) {
+        loadQuestion();
+      } else {
+        const f = localStorage.getItem('eq_first') || '';
+        const l = localStorage.getItem('eq_last') || '';
+        document.getElementById('resultPlayerName').textContent = `${f} ${l} • ${currentLevel.toUpperCase()}`;
+        document.getElementById('scoreText').textContent = `${score} / ${list.length}`;
+        const msg = score >= 25 ? "Outstanding! You're a master! 🔥"
+                  : score >= 18 ? "Great job! Keep practicing! 💪"
+                  : "Good try! Try again to beat your score! 🚀";
+        document.getElementById('resultMessage').textContent = msg;
+        showScreen('resultScreen');
       }
     }
 
-    // Ekran (Touch) testi
-    const pad = document.getElementById('touchPad');
-    let touchTotal = 0;
-
-    function spawnDot(x, y) {
-      const rect = pad.getBoundingClientRect();
-      const dot = document.createElement('div');
-      dot.className = 'touch-dot';
-      dot.style.left = (x - rect.left) + 'px';
-      dot.style.top = (y - rect.top) + 'px';
-      if (document.body.classList.contains('neon-active')) {
-        const colors = ['#00f5ff', '#ff00e6', '#39ff14', '#ffe600'];
-        const c = colors[Math.floor(Math.random() * colors.length)];
-        dot.style.background = c;
-        dot.style.boxShadow = `0 0 18px ${c}`;
+    // Auto-login if already saved
+    window.addEventListener('DOMContentLoaded', () => {
+      const f = localStorage.getItem('eq_first');
+      const l = localStorage.getItem('eq_last');
+      if (f && l) {
+        document.getElementById('playerNameDisplay').textContent = `${f} ${l}`;
+        showScreen('menuScreen');
       }
-      pad.appendChild(dot);
-      setTimeout(() => dot.remove(), 800);
-      touchTotal++;
-      document.getElementById('touchCount').textContent = touchTotal + ' ta';
-    }
-
-    pad.addEventListener('touchstart', (e) => {
-      for (const t of e.touches) spawnDot(t.clientX, t.clientY);
-    }, { passive: true });
-    pad.addEventListener('touchmove', (e) => {
-      for (const t of e.touches) spawnDot(t.clientX, t.clientY);
-    }, { passive: true });
-    pad.addEventListener('mousedown', (e) => spawnDot(e.clientX, e.clientY));
-
-    // Batareya darajasini o'qish
-    if (navigator.getBattery) {
-      navigator.getBattery().then((bat) => {
-        const updateBat = () => {
-          document.getElementById('batteryBadge').textContent =
-            Math.round(bat.level * 100) + '%' + (bat.charging ? ' ⚡' : '');
-        };
-        updateBat();
-        bat.addEventListener('levelchange', updateBat);
-        bat.addEventListener('chargingchange', updateBat);
-      });
-    }
-
-    updateTemp(31);
+    });
   </script>
 </body>
 </html>
